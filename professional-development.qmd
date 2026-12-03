@@ -2,6 +2,8 @@
 title: "Professional Development"
 subtitle: "Professional learning, teaching development, and leadership"
 page-layout: article
+toc: true
+toc-title: "On this page"
 ---
 
 ::: {.page-card}

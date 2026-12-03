@@ -2,6 +2,8 @@
 title: "Courses"
 subtitle: "Featured courses, course design, and teaching portfolio"
 page-layout: article
+toc: true
+toc-title: "On this page"
 ---
 
 ::: {.page-card}
@@ -20,7 +22,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     <div class="course-card-body">
       <h2 class="course-title">
         <a href="https://go.ncsu.edu/outbreak" target="_blank" rel="noopener">
-          HON 312: Outbreak
+          HON 312: Outbreak<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </h2>
       <p class="course-meta">NC State University · University Honors Program</p>
@@ -32,7 +34,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
       </a>
     </div>
     <div class="course-logo">
-      <a href="https://go.ncsu.edu/outbreak" target="_blank" rel="noopener" aria-label="Open HON 312: Outbreak course website (opens in a new tab)">
+      <a href="https://go.ncsu.edu/outbreak" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="course-icon bi bi-globe-americas" aria-hidden="true"></span>
       </a>
     </div>
@@ -54,7 +56,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     <div class="course-card-body">
       <h2 class="course-title">
         <a href="https://go.ncsu.edu/lsc170" target="_blank" rel="noopener">
-          Microbial Superheroes | LSC 170
+          Microbial Superheroes | LSC 170<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </h2>
       <p class="course-meta">NC State University · Department of Biological Sciences</p>
@@ -68,8 +70,8 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
       </a>
     </div>
     <div class="course-logo">
-      <a href="https://go.ncsu.edu/lsc170" target="_blank" rel="noopener" aria-label="Open Microbial Superheroes course website (opens in a new tab)">
-        <img src="assets/courses/delftia-project.png" alt="Delftia Project logo" loading="lazy">
+      <a href="https://go.ncsu.edu/lsc170" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/courses/delftia-project.png" alt="" loading="lazy">
       </a>
     </div>
   </div>
@@ -79,7 +81,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     <div class="course-card-body">
       <h2 class="course-title">
         <a href="https://go.ncsu.edu/mb360" target="_blank" rel="noopener">
-          MB 360: Inquiry at the Bench
+          MB 360: Inquiry at the Bench<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </h2>
       <p class="course-meta">NC State University · Department of Biological Sciences</p>
@@ -91,8 +93,8 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
       </a>
     </div>
     <div class="course-logo">
-      <a href="https://go.ncsu.edu/mb360" target="_blank" rel="noopener" aria-label="Open MB 360 course website (opens in a new tab)">
-        <img src="assets/courses/mb360.png" alt="MB 360 logo" loading="lazy">
+      <a href="https://go.ncsu.edu/mb360" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/courses/mb360.png" alt="" loading="lazy">
       </a>
     </div>
   </div>
@@ -102,7 +104,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     <div class="course-card-body">
       <h2 class="course-title">
         <a href="https://go.ncsu.edu/mycoed" target="_blank" rel="noopener">
-          BSC 495: The Hidden World's Code — Fungal Genomics
+          BSC 495: The Hidden World's Code — Fungal Genomics<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </h2>
       <p class="course-meta">NC State University</p>
@@ -114,8 +116,8 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
       </a>
     </div>
     <div class="course-logo">
-      <a href="https://go.ncsu.edu/mycoed" target="_blank" rel="noopener" aria-label="Open MycoEd course website (opens in a new tab)">
-        <img src="assets/courses/bsc495.png" alt="BSC 495: The Hidden World's Code logo" loading="lazy">
+      <a href="https://go.ncsu.edu/mycoed" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/courses/bsc495.png" alt="" loading="lazy">
       </a>
     </div>
   </div>

@@ -2,6 +2,8 @@
 title: "Research"
 subtitle: "Research themes, scholarly directions, and discovery-centered academic work"
 page-layout: article
+toc: true
+toc-title: "On this page"
 ---
 
 ::: {.page-card}
@@ -26,7 +28,7 @@ Research interests span microbial physiology, metabolism, pathogenesis, and inte
 ::: {.contact-card}
 ### The Delftia Project
 
-[![Delftia logo](Delftialogo.png){fig-alt="Delftia logo" width=260px}](https://delftia.org/)
+[![Delftia logo](Delftialogo.png){fig-alt="Visit The Delftia Project website" width=260px}](https://delftia.org/)
 
 Supporting undergraduate research and discovery by exploring the genomic potential of *Delftia* spp.
 :::

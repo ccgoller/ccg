@@ -2,6 +2,8 @@
 title: "Teaching"
 subtitle: "Teaching philosophy, course design, and learning practices"
 page-layout: article
+toc: true
+toc-title: "On this page"
 ---
 
 ::: {.page-card}

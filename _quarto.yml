@@ -12,12 +12,15 @@ website:
   favicon: ccg100.jpg
   description: Teaching professor in microbiology, genomics, mentoring, and evidence-based STEM education
   page-navigation: true
+  back-to-top-navigation: true
   reader-mode: true
+  search:
+    location: navbar
+    keyboard-shortcut: []
   navbar:
     logo: CCG-nobkg.png
     logo-alt: CCG logo
     background: "#000000"
-    search: true
     left:
       - text: "Research"
         icon: search
@@ -37,6 +40,9 @@ website:
     right:
       - text: "More"
         menu:
+          - text: "About"
+            icon: person
+            href: about.qmd
           - text: "Courses"
             icon: grid-3x3-gap
             href: courses.qmd
@@ -46,6 +52,30 @@ website:
           - text: "Professional Development"
             icon: briefcase
             href: professional-development.qmd
+  page-footer:
+    background: "#111820"
+    foreground: "#ffffff"
+    left: >-
+      <strong>Carlos C. Goller, Ph.D.</strong><br>
+      Teaching Professor · North Carolina State University
+    center: >-
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a> ·
+        <a href="about.html">About</a> ·
+        <a href="research.html">Research</a> ·
+        <a href="publications.html">Publications</a> ·
+        <a href="teaching.html">Teaching</a> ·
+        <a href="courses.html">Courses</a> ·
+        <a href="mentoring.html">Mentoring</a> ·
+        <a href="cv.html">CV</a> ·
+        <a href="professional-development.html">Professional Development</a> ·
+        <a href="contact.html">Contact</a>
+      </nav>
+      Built with <a href="https://quarto.org/" target="_blank" rel="noopener">Quarto<span class="visually-hidden"> (opens in a new tab)</span></a>
+    right: >-
+      <a href="https://linkedin.com/in/ccgoller" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a><br>
+      <a href="https://github.com/ccgoller" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><br>
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 License<span class="visually-hidden"> (opens in a new tab)</span></a>
 
 format:
   html:
@@ -56,21 +86,4 @@ format:
       - aria-fix.html
       - reader-mode.html
     toc: false
-
-    page-footer:
-      background: "#ede8e2"
-      foreground: "#374151"
-      left: >-
-        <strong>Carlos C. Goller, Ph.D.</strong><br>
-        Teaching Professor · North Carolina State University
-      center: >-
-        <a href="/ccg/research.html">Research</a> ·
-        <a href="/ccg/publications.html">Publications</a> ·
-        <a href="/ccg/teaching.html">Teaching</a> ·
-        <a href="/ccg/contact.html">Contact</a><br>
-        Built with <a href="https://quarto.org/" target="_blank" rel="noopener">Quarto<span class="visually-hidden"> (opens in a new tab)</span></a>
-      right: >-
-        <a href="https://linkedin.com/in/ccgoller" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a><br>
-        <a href="https://github.com/ccgoller" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><br>
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 License<span class="visually-hidden"> (opens in a new tab)</span></a>
 editor: source
