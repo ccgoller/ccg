@@ -392,7 +392,19 @@ const loadPublications = async () => {
 			exportStatus.textContent = `Downloaded ${selectedRows.length} citations in ${format.toUpperCase()} format.`;
 		});
 		filters.replaceChildren(yearLabel, typeLabel, formatLabel, downloadButton, exportStatus);
-		const table = createDataTable("#pub-table", { pageLength: 25, order: [[0, "desc"]], columnDefs: [{ targets: 0, type: "num", orderable: true }, { targets: [1, 2, 3, 4], orderable: true }, { targets: 5, orderable: false }] });
+		const table = createDataTable("#pub-table", {
+			autoWidth: false,
+			pageLength: 25,
+			order: [[0, "desc"]],
+			columnDefs: [
+				{ targets: 0, type: "num", orderable: true, width: "9%" },
+				{ targets: 1, orderable: true, width: "29%" },
+				{ targets: 2, orderable: true, width: "23%" },
+				{ targets: 3, orderable: true, width: "18%" },
+				{ targets: 4, orderable: true, width: "10%" },
+				{ targets: 5, orderable: false, width: "11%" }
+			]
+		});
 		if (!table) {
 			const applyBasicFilters = () => {
 				const yearValue = yearFilter.value;
@@ -424,6 +436,16 @@ const loadPublications = async () => {
 					: `Showing ${filtered} of ${rows.length} publications.`;
 			}
 		};
+		const pubTableWrap = document.querySelector(".records-table-scroll");
+		if (pubTableWrap && typeof ResizeObserver === "function" && typeof table.columns === "function") {
+			let adjustTimer;
+			new ResizeObserver(() => {
+				clearTimeout(adjustTimer);
+				adjustTimer = setTimeout(() => {
+					table.columns.adjust();
+				}, 100);
+			}).observe(pubTableWrap);
+		}
 		const applyFilters = () => {
 			table.column(0).search(yearFilter.value ? `^${escapeRegex(yearFilter.value)}$` : "", true, false);
 			table.column(4).search(typeFilter.value ? `^${escapeRegex(typeFilter.value)}$` : "", true, false);

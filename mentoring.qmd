@@ -141,7 +141,17 @@ const loadMentoring = async () => {
 			tbody.innerHTML = selectedRows.map((row) => `<tr role="row"><td role="cell" data-label="Year">${escapeHtml(row.year)}</td><th role="rowheader" scope="row" data-label="Mentee">${escapeHtml(row.mentee)}</th><td role="cell" data-label="Category">${escapeHtml(row.category)}</td><td role="cell" data-label="Summary">${escapeHtml(row.summary)}</td></tr>`).join("");
 		};
 		renderRows(rows);
-		const table = createDataTable("#mentor-table", { pageLength: 25, order: [[0, "desc"]], columnDefs: [{ targets: 0, type: "num", orderable: true }, { targets: [1, 2, 3], orderable: true }] });
+		const table = createDataTable("#mentor-table", {
+			autoWidth: false,
+			pageLength: 25,
+			order: [[0, "desc"]],
+			columnDefs: [
+				{ targets: 0, type: "num", orderable: true, width: "11%" },
+				{ targets: 1, orderable: true, width: "22%" },
+				{ targets: 2, orderable: true, width: "24%" },
+				{ targets: 3, orderable: true, width: "43%" }
+			]
+		});
 		if (!table) {
 			const applyBasicFilters = () => {
 				const selectedRows = rows.filter((row) => (!yearFilter.value || row.year === yearFilter.value) && (!categoryFilter.value || row.category === categoryFilter.value));
@@ -171,6 +181,16 @@ const loadMentoring = async () => {
 					: `Showing ${filtered} of ${rows.length} mentoring records.`;
 			}
 		};
+		const mentorTableWrap = document.querySelector(".records-table-scroll");
+		if (mentorTableWrap && typeof ResizeObserver === "function" && typeof table.columns === "function") {
+			let adjustTimer;
+			new ResizeObserver(() => {
+				clearTimeout(adjustTimer);
+				adjustTimer = setTimeout(() => {
+					table.columns.adjust();
+				}, 100);
+			}).observe(mentorTableWrap);
+		}
 		const applyFilters = () => {
 			table.column(0).search(yearFilter.value ? `^${escapeRegex(yearFilter.value)}$` : "", true, false);
 			table.column(2).search(categoryFilter.value ? `^${escapeRegex(categoryFilter.value)}$` : "", true, false);

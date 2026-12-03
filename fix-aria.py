@@ -221,29 +221,111 @@ def _fix_title_block_and_landmarks(text: str) -> str:
 
 
 def _fix_static_tables(text: str) -> str:
-    """Add scope='col' to thead <th> cells and propagate aria-label to tables inside .branded-table-scroll."""
+    """Enhance static tables inside .branded-table-scroll with scope='col', aria-label,
+    explicit ARIA roles, data-label attributes, and column-count classes for
+    accessible container-responsive resizing."""
+    import html as _html
+
+    def _strip_tags(fragment: str) -> str:
+        plain = re.sub(r"<[^>]+>", "", fragment)
+        return re.sub(r"\s+", " ", _html.unescape(plain)).strip()
+
     def _enhance_wrapper(m: re.Match) -> str:
         block = m.group(0)
         label_match = re.search(r'aria-label="([^"]+)"', block)
         label = label_match.group(1) if label_match else None
 
-        if label:
-            block = re.sub(
-                r"<table\b([^>]*)>",
-                lambda tm: tm.group(0) if "aria-label=" in tm.group(0) else f'<table{tm.group(1)} aria-label="{label}">',
-                block,
+        # Extract column header names from <thead>.
+        thead_match = re.search(r"<thead\b[^>]*>(.*?)</thead>", block, re.DOTALL)
+        headers: list[str] = []
+        if thead_match:
+            headers = [
+                _strip_tags(th_inner)
+                for th_inner in re.findall(r"<th\b[^>]*>(.*?)</th>", thead_match.group(1), re.DOTALL)
+            ]
+
+        is_wide = len(headers) >= 3
+
+        def _update_table_tag(tm: re.Match) -> str:
+            tag = tm.group(0)
+            if label and "aria-label=" not in tag:
+                tag = tag[:-1] + f' aria-label="{label}">'
+            if "role=" not in tag:
+                tag = tag[:-1] + ' role="table">'
+            if is_wide and "branded-table-wide" not in tag:
+                if 'class="' in tag:
+                    tag = tag.replace('class="', 'class="branded-table-wide ', 1)
+                else:
+                    tag = tag[:-1] + ' class="branded-table-wide">'
+            return tag
+
+        block = re.sub(r"<table\b[^>]*>", _update_table_tag, block, count=1)
+
+        def _add_thead_semantics(tm: re.Match) -> str:
+            thead = tm.group(0)
+            thead = re.sub(
+                r"<thead\b([^>]*)>",
+                lambda em: em.group(0) if "role=" in em.group(0) else f'<thead{em.group(1)} role="rowgroup">',
+                thead,
+                count=1,
+            )
+            thead = re.sub(
+                r"<tr\b([^>]*)>",
+                lambda rm: rm.group(0) if "role=" in rm.group(0) else f'<tr{rm.group(1)} role="row">',
+                thead,
+            )
+            thead = re.sub(
+                r"<th\b([^>]*)>",
+                lambda thm: (
+                    (thm.group(0) if "scope=" in thm.group(0) else f'<th scope="col"{thm.group(1)}>')
+                ),
+                thead,
+            )
+            thead = re.sub(
+                r"<th\b([^>]*)>",
+                lambda thm: thm.group(0) if "role=" in thm.group(0) else f'<th{thm.group(1)} role="columnheader">',
+                thead,
+            )
+            return thead
+
+        block = re.sub(r"<thead\b[^>]*>.*?</thead>", _add_thead_semantics, block, flags=re.DOTALL)
+
+        def _add_tbody_semantics(bm: re.Match) -> str:
+            tbody = bm.group(0)
+            tbody = re.sub(
+                r"<tbody\b([^>]*)>",
+                lambda em: em.group(0) if "role=" in em.group(0) else f'<tbody{em.group(1)} role="rowgroup">',
+                tbody,
                 count=1,
             )
 
-        def _add_scope(tm: re.Match) -> str:
-            thead = tm.group(0)
-            return re.sub(
-                r"<th\b([^>]*)>",
-                lambda thm: thm.group(0) if "scope=" in thm.group(0) else f'<th scope="col"{thm.group(1)}>',
-                thead,
-            )
+            def _enhance_row(rm: re.Match) -> str:
+                row = rm.group(0)
+                row = re.sub(
+                    r"<tr\b([^>]*)>",
+                    lambda trm: trm.group(0) if "role=" in trm.group(0) else f'<tr{trm.group(1)} role="row">',
+                    row,
+                    count=1,
+                )
+                col_idx = 0
 
-        block = re.sub(r"<thead\b[^>]*>.*?</thead>", _add_scope, block, flags=re.DOTALL)
+                def _enhance_cell(cm: re.Match) -> str:
+                    nonlocal col_idx
+                    tag = cm.group(0)
+                    col_label = headers[col_idx] if col_idx < len(headers) else ""
+                    col_idx += 1
+                    if "role=" not in tag:
+                        tag = tag[:-1] + ' role="cell">'
+                    if col_label and "data-label=" not in tag:
+                        escaped = _html.escape(col_label, quote=True)
+                        tag = tag[:-1] + f' data-label="{escaped}">'
+                    return tag
+
+                return re.sub(r"<td\b[^>]*>", _enhance_cell, row)
+
+            return re.sub(r"<tr\b[^>]*>.*?</tr>", _enhance_row, tbody, flags=re.DOTALL)
+
+        block = re.sub(r"<tbody\b[^>]*>.*?</tbody>", _add_tbody_semantics, block, flags=re.DOTALL)
         return block
 
     return re.sub(

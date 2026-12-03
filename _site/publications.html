@@ -578,7 +578,19 @@ const loadPublications = async () => {
             exportStatus.textContent = `Downloaded ${selectedRows.length} citations in ${format.toUpperCase()} format.`;
         });
         filters.replaceChildren(yearLabel, typeLabel, formatLabel, downloadButton, exportStatus);
-        const table = createDataTable("#pub-table", { pageLength: 25, order: [[0, "desc"]], columnDefs: [{ targets: 0, type: "num", orderable: true }, { targets: [1, 2, 3, 4], orderable: true }, { targets: 5, orderable: false }] });
+        const table = createDataTable("#pub-table", {
+            autoWidth: false,
+            pageLength: 25,
+            order: [[0, "desc"]],
+            columnDefs: [
+                { targets: 0, type: "num", orderable: true, width: "9%" },
+                { targets: 1, orderable: true, width: "29%" },
+                { targets: 2, orderable: true, width: "23%" },
+                { targets: 3, orderable: true, width: "18%" },
+                { targets: 4, orderable: true, width: "10%" },
+                { targets: 5, orderable: false, width: "11%" }
+            ]
+        });
         if (!table) {
             const applyBasicFilters = () => {
                 const yearValue = yearFilter.value;
@@ -610,6 +622,16 @@ const loadPublications = async () => {
                     : `Showing ${filtered} of ${rows.length} publications.`;
             }
         };
+        const pubTableWrap = document.querySelector(".records-table-scroll");
+        if (pubTableWrap && typeof ResizeObserver === "function" && typeof table.columns === "function") {
+            let adjustTimer;
+            new ResizeObserver(() => {
+                clearTimeout(adjustTimer);
+                adjustTimer = setTimeout(() => {
+                    table.columns.adjust();
+                }, 100);
+            }).observe(pubTableWrap);
+        }
         const applyFilters = () => {
             table.column(0).search(yearFilter.value ? `^${escapeRegex(yearFilter.value)}$` : "", true, false);
             table.column(4).search(typeFilter.value ? `^${escapeRegex(typeFilter.value)}$` : "", true, false);
@@ -642,19 +664,56 @@ document.addEventListener('DOMContentLoaded', function () {
     icon.setAttribute('aria-hidden', 'true');
   });
 
-  // Keep native table relationships explicit when mobile CSS stacks the cells.
-  document.querySelectorAll('table.accessible-table').forEach(function (table) {
+  // Keep native table relationships explicit when responsive CSS stacks cells.
+  document.querySelectorAll('table.accessible-table, .branded-table-scroll table').forEach(function (table) {
     table.setAttribute('role', 'table');
     table.querySelectorAll('thead, tbody').forEach(function (group) {
       group.setAttribute('role', 'rowgroup');
     });
-    table.querySelectorAll('thead tr').forEach(function (row) {
+    table.querySelectorAll('thead tr, tbody tr').forEach(function (row) {
       row.setAttribute('role', 'row');
     });
-    table.querySelectorAll('thead th').forEach(function (header) {
+    var headers = Array.from(table.querySelectorAll('thead th')).map(function (header) {
       header.setAttribute('role', 'columnheader');
+      if (!header.getAttribute('scope')) {
+        header.setAttribute('scope', 'col');
+      }
+      return (header.textContent || '').replace(/\s+/g, ' ').trim();
+    });
+    if (headers.length >= 3 && table.closest('.branded-table-scroll')) {
+      table.classList.add('branded-table-wide');
+    }
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      Array.from(row.children).forEach(function (cell, idx) {
+        if (!cell.getAttribute('role')) {
+          cell.setAttribute('role', cell.tagName === 'TH' ? 'rowheader' : 'cell');
+        }
+        if (!cell.getAttribute('data-label') && headers[idx]) {
+          cell.setAttribute('data-label', headers[idx]);
+        }
+      });
     });
   });
+
+  // Only keep keyboard tabindex="0" on table scroll regions when they actually overflow horizontally.
+  var syncScrollableTabIndex = function () {
+    document.querySelectorAll('.branded-table-scroll, .records-table-scroll').forEach(function (wrap) {
+      var overflows = wrap.scrollWidth > wrap.clientWidth + 2;
+      if (overflows) {
+        wrap.setAttribute('tabindex', '0');
+      } else {
+        wrap.removeAttribute('tabindex');
+      }
+    });
+  };
+  syncScrollableTabIndex();
+  window.addEventListener('resize', syncScrollableTabIndex);
+  if (typeof ResizeObserver === 'function') {
+    var scrollObserver = new ResizeObserver(syncScrollableTabIndex);
+    document.querySelectorAll('.branded-table-scroll, .records-table-scroll').forEach(function (wrap) {
+      scrollObserver.observe(wrap);
+    });
+  }
 
   // Fix: mark the logo anchor as presentational so that assistive
   // technologies skip the adjacent duplicate link to the home page.
