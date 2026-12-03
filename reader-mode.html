@@ -1,13 +1,20 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // Quarto's built-in reader mode only hides the TOC and sidebars, which this
-  // site does not use, so the navbar toggle had no visible effect. Mirror the
-  // toggle's "reader" state onto <body> so styles.css can apply a focused
-  // reading layout, and expose the toggle as an accessible toggle button.
+  // Mirror Quarto's reader-mode toggle state onto <body> so styles.css can apply
+  // a focused reading layout, expose the toggle as an accessible button with
+  // Enter/Space support, and announce state changes to screen readers.
   var toggles = document.querySelectorAll('.quarto-reader-toggle');
   if (!toggles.length) {
     return;
   }
+
+  var announcer = document.createElement('div');
+  announcer.className = 'visually-hidden';
+  announcer.setAttribute('role', 'status');
+  announcer.setAttribute('aria-live', 'polite');
+  document.body.appendChild(announcer);
+
+  var lastActive = null;
 
   var sync = function () {
     var active = false;
@@ -20,13 +27,23 @@ document.addEventListener('DOMContentLoaded', function () {
     toggles.forEach(function (toggle) {
       toggle.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    if (lastActive !== null && lastActive !== active) {
+      announcer.textContent = active
+        ? 'Focused reading mode enabled.'
+        : 'Focused reading mode disabled.';
+      window.dispatchEvent(new Event('resize'));
+    }
+    lastActive = active;
   };
 
   toggles.forEach(function (toggle) {
+    toggle.removeAttribute('href');
     toggle.setAttribute('role', 'button');
+    toggle.setAttribute('tabindex', '0');
     toggle.setAttribute('aria-label', 'Toggle focused reading mode');
+    toggle.setAttribute('title', 'Toggle focused reading mode');
     toggle.addEventListener('keydown', function (event) {
-      if (event.key === ' ') {
+      if (event.key === ' ' || event.key === 'Enter') {
         event.preventDefault();
         toggle.click();
       }

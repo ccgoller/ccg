@@ -65,7 +65,7 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false, barColor
 	const padT = compact ? 24 : 30;
 	const cW = W - padL - padR;
 	const cH = H - padT - padB;
-	const fontSize = compact ? 10 : 11;
+	const fontSize = compact ? 11 : 12;
 	canvasEl.width = W * dpr; canvasEl.height = H * dpr; canvasEl.style.width = W + "px"; canvasEl.style.height = H + "px";
 	const ctx = canvasEl.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
 	const maxVal = Math.max(...values, 1); const niceMax = Math.ceil(maxVal / 5) * 5 || 5; const nTicks = 5;
@@ -87,11 +87,16 @@ const renderMentoringChart = (rows) => {
 };
 if (!window.__mentorChartResizeBound) {
 	window.__mentorChartResizeBound = true;
-	window.addEventListener("resize", () => {
+	const scheduleMentorRedraw = () => {
 		if (!mentorChartRows.length) return;
 		clearTimeout(mentorResizeTimer);
 		mentorResizeTimer = setTimeout(() => renderMentoringChart(mentorChartRows), 120);
-	});
+	};
+	window.addEventListener("resize", scheduleMentorRedraw);
+	const chartFigure = document.getElementById("mentor-chart")?.parentElement;
+	if (chartFigure && typeof ResizeObserver === "function") {
+		new ResizeObserver(scheduleMentorRedraw).observe(chartFigure);
+	}
 }
 const cleanField = (value) => { if (!value) return ""; const asText = String(value).replace(/<[^>]*>/g, " ").replace(/[{}]/g, "").replace(/\\[a-zA-Z]+\s*/g, "").replace(/\s+/g, " ").trim(); const decode = document.createElement("textarea"); decode.innerHTML = asText; return decode.value; };
 const escapeHtml = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -151,8 +156,35 @@ const loadMentoring = async () => {
 			status.textContent = `Loaded ${rows.length} mentoring records from mentoring.bib. DataTables did not load, so basic column sorting is enabled.`;
 			return;
 		}
-		const applyFilters = () => { table.column(0).search(yearFilter.value ? `^${escapeRegex(yearFilter.value)}$` : "", true, false); table.column(2).search(categoryFilter.value ? `^${escapeRegex(categoryFilter.value)}$` : "", true, false); table.draw(); };
-		yearFilter.addEventListener("change", applyFilters); categoryFilter.addEventListener("change", applyFilters); filters.style.display = "flex"; status.textContent = `Loaded ${rows.length} mentoring records from mentoring.bib.`;
+		const syncDataTableA11y = (announceCount = false) => {
+			const container = document.getElementById("mentor-table")?.closest(".dt-container");
+			if (!container) return;
+			container.querySelectorAll("thead .dt-column-order[aria-label]").forEach((el) => {
+				el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/\s+/g, " ").trim());
+			});
+			const nav = container.querySelector(".dt-paging nav");
+			if (nav) nav.setAttribute("aria-label", "Mentoring records pagination");
+			if (announceCount && typeof table.rows === "function") {
+				const filtered = table.rows({ search: "applied" }).count();
+				status.textContent = filtered === rows.length
+					? `Showing all ${rows.length} mentoring records.`
+					: `Showing ${filtered} of ${rows.length} mentoring records.`;
+			}
+		};
+		const applyFilters = () => {
+			table.column(0).search(yearFilter.value ? `^${escapeRegex(yearFilter.value)}$` : "", true, false);
+			table.column(2).search(categoryFilter.value ? `^${escapeRegex(categoryFilter.value)}$` : "", true, false);
+			table.draw();
+			syncDataTableA11y(true);
+		};
+		if (typeof table.on === "function") {
+			table.on("draw", () => syncDataTableA11y(false));
+		}
+		yearFilter.addEventListener("change", applyFilters);
+		categoryFilter.addEventListener("change", applyFilters);
+		filters.style.display = "flex";
+		syncDataTableA11y(false);
+		status.textContent = `Loaded ${rows.length} mentoring records from mentoring.bib.`;
 	} catch (error) { status.textContent = `Unable to load mentoring records: ${error.message}`; }
 };
 loadMentoring();
