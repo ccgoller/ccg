@@ -582,6 +582,22 @@ const loadPublications = async () => {
             autoWidth: false,
             pageLength: 25,
             order: [[0, "desc"]],
+            language: {
+                paginate: {
+                    first: '<span aria-hidden="true">«</span>',
+                    previous: '<span aria-hidden="true">‹</span>',
+                    next: '<span aria-hidden="true">›</span>',
+                    last: '<span aria-hidden="true">»</span>'
+                },
+                aria: {
+                    paginate: {
+                        first: "First page",
+                        previous: "Previous page",
+                        next: "Next page",
+                        last: "Last page"
+                    }
+                }
+            },
             columnDefs: [
                 { targets: 0, type: "num", orderable: true, width: "9%" },
                 { targets: 1, orderable: true, width: "29%" },
@@ -615,6 +631,18 @@ const loadPublications = async () => {
             });
             const nav = container.querySelector(".dt-paging nav");
             if (nav) nav.setAttribute("aria-label", "Publications pagination");
+            const pagingLabels = { first: "First page", previous: "Previous page", next: "Next page", last: "Last page" };
+            container.querySelectorAll(".dt-paging-button").forEach((btn) => {
+                Object.entries(pagingLabels).forEach(([cls, label]) => {
+                    if (btn.classList.contains(cls)) {
+                        btn.setAttribute("aria-label", label);
+                        if (!btn.querySelector("span[aria-hidden='true']")) {
+                            const glyph = (btn.textContent || "").trim();
+                            if (glyph) btn.innerHTML = `<span aria-hidden="true">${escapeHtml(glyph)}</span>`;
+                        }
+                    }
+                });
+            });
             if (announceCount && typeof table.rows === "function") {
                 const filtered = table.rows({ search: "applied" }).count();
                 status.textContent = filtered === rows.length
@@ -656,10 +684,10 @@ loadPublications();
 
 
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top" tabindex="0"><i class="bi bi-arrow-up" aria-hidden="true"></i> Back to top</a></main> <!-- /main -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.navbar .nav-link i.bi, .navbar .dropdown-item i.bi, .about-link i.bi, .quarto-reader-toggle i.bi').forEach(function (icon) {
+  document.querySelectorAll('.navbar .nav-link i.bi, .navbar .dropdown-item i.bi, .about-link i.bi, .quarto-reader-toggle i.bi, #quarto-back-to-top i.bi, i.callout-icon').forEach(function (icon) {
     icon.removeAttribute('role');
     icon.setAttribute('aria-hidden', 'true');
   });
@@ -715,8 +743,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Fix: mark the logo anchor as presentational so that assistive
-  // technologies skip the adjacent duplicate link to the home page.
+  // Mark the logo anchor as presentational so assistive technologies skip the
+  // adjacent duplicate link to the home page.
   var logoLink = document.querySelector('a.navbar-brand-logo');
   if (logoLink) {
     logoLink.setAttribute('aria-hidden', 'true');
@@ -747,6 +775,49 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Allow Escape to close the expanded mobile navbar collapse and return focus to the toggler.
+  var navCollapse = document.getElementById('navbarCollapse');
+  var navToggler = document.querySelector('#quarto-header .navbar-toggler');
+  if (navCollapse && navToggler) {
+    navCollapse.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navCollapse.classList.contains('show')) {
+        // If a nested dropdown menu is open, let Escape close the dropdown first.
+        if (navCollapse.querySelector('.dropdown-menu.show')) {
+          return;
+        }
+        event.preventDefault();
+        if (window.bootstrap && window.bootstrap.Collapse) {
+          window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        } else {
+          navToggler.click();
+        }
+        navToggler.focus();
+      }
+    });
+  }
+
+  // Make Quarto's Back-to-Top button fully keyboard operable (WCAG 2.1.1) and
+  // move focus cleanly to main content on activation so focus is not dropped (WCAG 2.4.3).
+  var backToTop = document.getElementById('quarto-back-to-top');
+  if (backToTop) {
+    backToTop.setAttribute('tabindex', '0');
+    var activateBackToTop = function (event) {
+      event.preventDefault();
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      var main = document.getElementById('quarto-document-content');
+      if (main) {
+        main.focus({ preventScroll: true });
+      }
+    };
+    backToTop.addEventListener('click', activateBackToTop);
+    backToTop.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        activateBackToTop(event);
+      }
+    });
+  }
+
   // Give AnchorJS heading links descriptive accessible names instead of generic "Anchor".
   var enhanceAnchorLinks = function () {
     document.querySelectorAll('a.anchorjs-link').forEach(function (anchor) {
@@ -766,29 +837,60 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('load', enhanceAnchorLinks);
   setTimeout(enhanceAnchorLinks, 250);
 
-  // Ensure Quarto search button and detached overlay controls have clear ARIA labels.
+  // Ensure Quarto search button and detached overlay controls have clear ARIA labels,
+  // and restore focus to the search trigger button when the overlay closes (WCAG 2.4.3).
+  var searchOverlayWasOpen = false;
   var enhanceSearchControls = function () {
     var detachedBtn = document.querySelector('#quarto-search .aa-DetachedSearchButton');
     if (detachedBtn && !detachedBtn.getAttribute('aria-label')) {
       detachedBtn.setAttribute('aria-label', 'Search site');
     }
-    var searchInput = document.querySelector('.aa-DetachedContainer .aa-Input');
-    if (searchInput && !searchInput.getAttribute('aria-label')) {
-      searchInput.setAttribute('aria-label', 'Search site');
+    var overlay = document.querySelector('.aa-DetachedOverlay, .aa-DetachedContainer');
+    var isOpen = Boolean(overlay);
+    if (isOpen) {
+      var searchInput = document.querySelector('.aa-DetachedContainer .aa-Input');
+      if (searchInput && !searchInput.getAttribute('aria-label')) {
+        searchInput.setAttribute('aria-label', 'Search site');
+      }
+      var submitBtn = document.querySelector('.aa-DetachedContainer .aa-SubmitButton');
+      if (submitBtn && !submitBtn.getAttribute('aria-label')) {
+        submitBtn.setAttribute('aria-label', 'Submit search');
+      }
+      var clearBtn = document.querySelector('.aa-DetachedContainer .aa-ClearButton');
+      if (clearBtn && !clearBtn.getAttribute('aria-label')) {
+        clearBtn.setAttribute('aria-label', 'Clear search');
+      }
+    } else if (searchOverlayWasOpen && detachedBtn) {
+      if (!document.activeElement || document.activeElement === document.body) {
+        detachedBtn.focus();
+      }
     }
-    var submitBtn = document.querySelector('.aa-DetachedContainer .aa-SubmitButton');
-    if (submitBtn && !submitBtn.getAttribute('aria-label')) {
-      submitBtn.setAttribute('aria-label', 'Submit search');
-    }
-    var clearBtn = document.querySelector('.aa-DetachedContainer .aa-ClearButton');
-    if (clearBtn && !clearBtn.getAttribute('aria-label')) {
-      clearBtn.setAttribute('aria-label', 'Clear search');
-    }
+    searchOverlayWasOpen = isOpen;
   };
   enhanceSearchControls();
   new MutationObserver(enhanceSearchControls).observe(document.body, {
     childList: true,
     subtree: true
+  });
+
+  // WCAG 2.4.11 (Focus Not Obscured): keep focused elements unobstructed below fixed header.
+  document.addEventListener('focusin', function (event) {
+    var target = event.target;
+    if (!target || target === document.body || target.nodeType !== 1) return;
+    if (target.closest('#quarto-header') || target.classList.contains('skip-link') || target.id === 'quarto-document-content') return;
+    var header = document.getElementById('quarto-header');
+    if (!header) return;
+    var ensureVisible = function () {
+      if (document.activeElement !== target) return;
+      var headerHeight = Math.max(header.offsetHeight || 0, header.getBoundingClientRect().bottom || 0);
+      var rect = target.getBoundingClientRect();
+      if (rect.height === 0 && rect.width === 0) return;
+      if (rect.top < headerHeight + 12) {
+        window.scrollBy({ top: rect.top - (headerHeight + 20), behavior: 'instant' });
+      }
+    };
+    ensureVisible();
+    window.requestAnimationFrame(ensureVisible);
   });
 });
 </script>

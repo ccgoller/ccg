@@ -129,6 +129,11 @@ body.quarto-dark {
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: calc(var(--quarto-navbar-height, 6.5rem) + 1.5rem);
+  scroll-padding-bottom: 5rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -478,11 +483,22 @@ footer.footer .nav-footer-right,
 }
 
 footer.footer .nav-footer-center nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
   margin-bottom: 0.5rem;
 }
 
 footer.footer a,
 #quarto-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0.15rem 0.35rem;
   color: #ffd87a;
   text-decoration: underline;
 }
@@ -572,8 +588,27 @@ div.quarto-about-trestles .about-entity img.about-image {
   height: auto;
 }
 
-main.content :is(h1, h2, h3, h4, [id]) {
-  scroll-margin-top: calc(var(--quarto-navbar-height, 6rem) + 1rem);
+main :is(h1, h2, h3, h4, [id], a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-top: calc(var(--quarto-navbar-height, 6.5rem) + 1.25rem);
+  scroll-margin-bottom: 4.5rem;
+}
+
+main.about-main-landmark {
+  min-width: 0;
+}
+
+div.quarto-about-trestles .about-entity .about-link {
+  min-height: 38px;
+  padding: 0.4rem 0.85rem;
+  color: var(--ink);
+  border-color: #596570;
+}
+
+div.quarto-about-trestles .about-entity .about-link:hover,
+div.quarto-about-trestles .about-entity .about-link:focus-visible {
+  color: #ffffff;
+  background-color: var(--crimson-dark);
+  border-color: var(--crimson-dark);
 }
 
 .page-columns .content,
@@ -754,11 +789,17 @@ figure.chart-figure canvas {
 #mentor-filters select {
   min-height: 44px;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #ccc;
+  border: 1.5px solid #596570;
   border-radius: 4px;
   font-size: 1rem;
+  color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
   cursor: pointer;
+}
+
+body.quarto-dark #pub-filters select,
+body.quarto-dark #mentor-filters select {
+  border-color: #8fa0ae;
 }
 
 #pub-filters select:focus,
@@ -2212,9 +2253,11 @@ body.ccg-reader-mode .detail-item:last-child {
     min-height: 44px;
   }
 
-  .dt-container .dt-input {
+  main.content .dt-container .dt-input {
     font-size: 1rem;
     max-width: 100%;
+    border: 1.5px solid #596570 !important;
+    border-radius: 4px;
   }
 
   .dt-container .dt-search input.dt-input {
@@ -2233,10 +2276,38 @@ body.ccg-reader-mode .detail-item:last-child {
     min-height: 44px !important;
   }
 
-  body.quarto-dark .dt-container .dt-input {
+  /* Ensure DataTables sort arrows meet WCAG 1.4.11 non-text contrast on crimson table headers */
+  main.content table.dataTable thead th .dt-column-order::before,
+  main.content table.dataTable thead th .dt-column-order::after {
+    opacity: 0.65 !important;
+    color: #ffffff;
+  }
+
+  main.content table.dataTable thead th.dt-ordering-asc .dt-column-order::before,
+  main.content table.dataTable thead th.dt-ordering-desc .dt-column-order::after {
+    opacity: 1 !important;
+    color: var(--ncsu-yellow);
+  }
+
+  body.quarto-dark main.content .dt-container .dt-input {
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
+    border-color: #8fa0ae !important;
   }
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  a#quarto-back-to-top,
+  .home-button,
+  .course-btn,
+  .contact-primary-action {
+    border: 2px solid ButtonText;
+  }
+}
 
 main table thead th {
   border-color: var(--table-accent);
@@ -2386,6 +2457,16 @@ body.quarto-dark main.content .dt-container .dt-paging .dt-paging-button.current
   border-color: var(--ncsu-yellow) !important;
 }
 
+main.content .dt-container .dt-paging .dt-paging-button.disabled,
+main.content .dt-container .dt-paging .dt-paging-button.disabled:hover {
+  color: #596570 !important;
+}
+
+body.quarto-dark main.content .dt-container .dt-paging .dt-paging-button.disabled,
+body.quarto-dark main.content .dt-container .dt-paging .dt-paging-button.disabled:hover {
+  color: #9aa7b4 !important;
+}
+
 main.content .dt-container .dt-paging .dt-paging-button:not(.disabled):not(.current):hover,
 main.content .dt-container .dt-paging .dt-paging-button:not(.disabled):focus-visible {
   color: var(--ncsu-black) !important;
@@ -2394,6 +2475,10 @@ main.content .dt-container .dt-paging .dt-paging-button:not(.disabled):focus-vis
 }
 
 /* On-page Table of Contents ("On this page") navigation styling */
+#quarto-margin-sidebar {
+  top: calc(var(--quarto-navbar-height, 6.5rem) + 0.75rem);
+}
+
 #TOC,
 nav#TOC {
   padding: 1rem 1.1rem;

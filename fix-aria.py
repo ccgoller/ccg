@@ -185,7 +185,11 @@ def _fix_header_nav_semantics(text: str, filename: str) -> str:
 
 
 def _fix_title_block_and_landmarks(text: str) -> str:
-    """Prevent duplicate <h1> elements on custom-hero/page-card pages and duplicate banner landmarks on about.html."""
+    """Prevent duplicate <h1> elements on custom-hero/page-card pages, ensure all about.html
+    content sits inside the single <main> landmark, label #TOC, make Back-to-Top keyboard
+    focusable, and hide decorative callout/back-to-top icons from assistive technology."""
+    import html as _html
+
     has_custom_h1 = bool(
         re.search(r'class="[^"]*\b(?:page-card|home-page)\b[^"]*"', text)
     )
@@ -197,26 +201,99 @@ def _fix_title_block_and_landmarks(text: str) -> str:
             count=1,
             flags=re.DOTALL,
         )
-    else:
-        # On about.html, #title-block-header sits outside <main> in .about-entity,
-        # which makes it a second top-level banner landmark unless role="none" is set.
-        if 'class="quarto-about-trestles"' in text:
+    elif 'class="quarto-about-trestles"' in text:
+        # On about.html, Quarto places .about-entity (portrait, H1, links) outside <main>.
+        # Wrap .quarto-about-trestles inside <main id="quarto-document-content" tabindex="-1">
+        # and convert the inner <main class="content" ...> to <div class="content"> so all
+        # main content is inside a single <main> landmark while keeping Quarto's trestles CSS intact.
+        text = re.sub(
+            r'<header\b([^>]*\bid="title-block-header"[^>]*)>',
+            lambda m: m.group(0) if "role=" in m.group(0) else f'<header{m.group(1)} role="none">',
+            text,
+            count=1,
+        )
+        if '<main id="quarto-document-content" tabindex="-1" class="about-main-landmark">' not in text:
             text = re.sub(
-                r'<header\b([^>]*\bid="title-block-header"[^>]*)>',
-                lambda m: m.group(0) if "role=" in m.group(0) else f'<header{m.group(1)} role="none">',
+                r'<div class="quarto-about-trestles">',
+                '<main id="quarto-document-content" tabindex="-1" class="about-main-landmark">\n<div class="quarto-about-trestles">',
+                text,
+                count=1,
+            )
+            text = re.sub(
+                r'<main class="content" id="quarto-document-content"[^>]*>',
+                '<div class="content">',
+                text,
+                count=1,
+            )
+            text = re.sub(
+                r'</main></div>\s*</div>\s*(?=<!-- /main -->)',
+                '</div></div>\n</div>\n</main> ',
                 text,
                 count=1,
             )
 
-    # Label Quarto's table of contents navigation landmark with its heading.
+    # Label Quarto's table of contents navigation landmark and disambiguate in-page TOC links (WCAG 2.4.4 & 2.5.3).
+    toc_match = re.search(r'<nav\b[^>]*\bid="TOC"[^>]*>.*?</nav>', text, re.DOTALL)
+    if toc_match:
+        toc_html = toc_match.group(0)
+        toc_html = re.sub(
+            r'<nav\b([^>]*\bid="TOC"[^>]*)>',
+            lambda m: m.group(0)
+            if ("aria-label=" in m.group(0) or "aria-labelledby=" in m.group(0))
+            else f'<nav{m.group(1)} aria-labelledby="toc-title">',
+            toc_html,
+            count=1,
+        )
+
+        def _label_toc_link(lm: re.Match) -> str:
+            opening, inner, closing = lm.group(1), lm.group(2), lm.group(3)
+            if "aria-label=" in opening:
+                return lm.group(0)
+            plain = re.sub(r"<[^>]+>", "", inner)
+            plain = re.sub(r"\s+", " ", _html.unescape(plain)).strip()
+            if not plain:
+                return lm.group(0)
+            label = _html.escape(f"{plain} (on this page)", quote=True)
+            return f'{opening[:-1]} aria-label="{label}">{inner}{closing}'
+
+        toc_html = re.sub(
+            r'(<a\b[^>]*\bhref="#[^"]*"[^>]*>)(.*?)(</a>)',
+            _label_toc_link,
+            toc_html,
+            flags=re.DOTALL,
+        )
+        text = text[: toc_match.start()] + toc_html + text[toc_match.end() :]
+
+    # Make Quarto's Back-to-Top control keyboard-focusable (WCAG 2.1.1) and hide its decorative arrow icon.
+    def _fix_btt(bm: re.Match) -> str:
+        block = bm.group(0)
+        opening_end = block.index(">")
+        opening = block[: opening_end + 1]
+        rest = block[opening_end + 1 :]
+        if "tabindex=" not in opening:
+            opening = opening[:-1] + ' tabindex="0">'
+        rest = re.sub(
+            r'<i\b([^>]*\bclass="[^"]*\bbi\b[^"]*"[^>]*)>',
+            lambda im: im.group(0) if "aria-hidden=" in im.group(0) else f'<i{im.group(1)} aria-hidden="true">',
+            rest,
+        )
+        return opening + rest
+
     text = re.sub(
-        r'<nav\b([^>]*\bid="TOC"[^>]*)>',
-        lambda m: m.group(0)
-        if ("aria-label=" in m.group(0) or "aria-labelledby=" in m.group(0))
-        else f'<nav{m.group(1)} aria-labelledby="toc-title">',
+        r'<a\b[^>]*\bid="quarto-back-to-top"[^>]*>.*?</a>',
+        _fix_btt,
         text,
         count=1,
+        flags=re.DOTALL,
     )
+
+    # Hide empty decorative callout icons from assistive technology.
+    text = re.sub(
+        r'<i\b([^>]*\bclass="[^"]*\bcallout-icon\b[^"]*"[^>]*)>',
+        lambda im: im.group(0) if "aria-hidden=" in im.group(0) else f'<i{im.group(1)} aria-hidden="true">',
+        text,
+    )
+
     return text
 
 

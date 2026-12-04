@@ -396,6 +396,22 @@ const loadPublications = async () => {
 			autoWidth: false,
 			pageLength: 25,
 			order: [[0, "desc"]],
+			language: {
+				paginate: {
+					first: '<span aria-hidden="true">«</span>',
+					previous: '<span aria-hidden="true">‹</span>',
+					next: '<span aria-hidden="true">›</span>',
+					last: '<span aria-hidden="true">»</span>'
+				},
+				aria: {
+					paginate: {
+						first: "First page",
+						previous: "Previous page",
+						next: "Next page",
+						last: "Last page"
+					}
+				}
+			},
 			columnDefs: [
 				{ targets: 0, type: "num", orderable: true, width: "9%" },
 				{ targets: 1, orderable: true, width: "29%" },
@@ -429,6 +445,18 @@ const loadPublications = async () => {
 			});
 			const nav = container.querySelector(".dt-paging nav");
 			if (nav) nav.setAttribute("aria-label", "Publications pagination");
+			const pagingLabels = { first: "First page", previous: "Previous page", next: "Next page", last: "Last page" };
+			container.querySelectorAll(".dt-paging-button").forEach((btn) => {
+				Object.entries(pagingLabels).forEach(([cls, label]) => {
+					if (btn.classList.contains(cls)) {
+						btn.setAttribute("aria-label", label);
+						if (!btn.querySelector("span[aria-hidden='true']")) {
+							const glyph = (btn.textContent || "").trim();
+							if (glyph) btn.innerHTML = `<span aria-hidden="true">${escapeHtml(glyph)}</span>`;
+						}
+					}
+				});
+			});
 			if (announceCount && typeof table.rows === "function") {
 				const filtered = table.rows({ search: "applied" }).count();
 				status.textContent = filtered === rows.length
