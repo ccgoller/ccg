@@ -27,11 +27,12 @@ Professional learning focuses on practical skills and evidence-based approaches 
 
 ::: { .branded-table-scroll role="region" aria-label="Professional development participation at a glance" tabindex="0" }
 
-| Category | Count |
-|---|---:|
-| Quality Matters (QM) workshops | 20+ |
-| Other named pedagogy workshops/programs | 8+ |
-| Total workshops/programs | 28+ |
+| Category | Examples | Count |
+|---|---|---:|
+| Quality Matters (QM) workshops and courses | Applying/Designing/Improving Online Courses, Peer Reviewer Course, UDL 3.0, Accessibility, and Generative AI series ([Credly profile](https://www.credly.com/users/ccgoller)) | 23 |
+| Other named pedagogy workshops/programs | WolfSNAPS: Online Course Design Series (NC State DELTA), Exploring: Digital Assignments & Assessments (NC State DELTA), Assessment Skills in Biology Levels 1–3 (Johnson County Community College), Packways Recognized High-Impact Experience (NC State), Inclusive Excellence Certificate (NC State), ASM Biology Scholars, Summer Institute on Scientific Teaching, Science CaseNet & NCCSTS, and POGIL | 11 |
+| Teaching and education fellowships | PALM, NSF ENCOUR, NSF TAPESTRy, NSF OCELOTS, NSF BioGraphI, NC State OFE Faculty Fellow, and NC State DELTA Course Quality Research Fellow | 7 |
+| **Total named workshops, programs, and fellowships** | Combined QM workshops, pedagogy programs, and fellowships listed above | **41** |
 
 :::
 
@@ -56,6 +57,11 @@ Professional learning focuses on practical skills and evidence-based approaches 
 - Summer Institute on Scientific Teaching
 - Science CaseNet & NCCSTS workshops
 - POGIL Workshops
+- WolfSNAPS: Online Course Design Series (NC State DELTA)
+- Exploring: Digital Assignments & Assessments (NC State DELTA)
+- Assessment Skills in Biology, Levels 1–3 (Johnson County Community College — 3 workshops)
+- Packways Recognized High-Impact Experience (NC State University)
+- Inclusive Excellence Certificate (NC State University)
 
 ### Fellowships
 
@@ -64,6 +70,8 @@ Professional learning focuses on practical skills and evidence-based approaches 
 - NSF TAPESTRy Fellowship
 - NSF OCELOTS Fellowship
 - NSF BioGraphI Fellowship
+- Faculty Fellow, Office for Faculty Excellence (NC State University)
+- Course Quality Research Fellow (NC State DELTA)
 
 ## Leadership and Service
 
