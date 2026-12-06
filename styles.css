@@ -474,7 +474,7 @@ body.quarto-light #quarto-header .navbar .nav-link:focus-visible {
 
 footer.footer,
 #quarto-footer {
-  margin-top: 4rem;
+  margin-top: 2.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   background:
     linear-gradient(135deg, rgba(0, 0, 0, 0.96) 0%, rgba(60, 0, 0, 0.95) 58%, rgba(102, 0, 0, 0.97) 100%),
@@ -484,8 +484,9 @@ footer.footer,
 
 footer.footer .nav-footer,
 #quarto-footer .nav-footer {
-  padding-top: 1.7rem;
-  padding-bottom: 1.7rem;
+  min-height: 0;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
   background: transparent;
   color: rgba(255, 255, 255, 0.94);
 }
@@ -496,9 +497,25 @@ footer.footer .nav-footer-right,
 #quarto-footer .nav-footer-left,
 #quarto-footer .nav-footer-center,
 #quarto-footer .nav-footer-right {
+  min-height: 0;
   color: rgba(255, 255, 255, 0.94);
-  line-height: 1.8;
-  font-size: 1rem;
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 767.98px) {
+  footer.footer .nav-footer-left,
+  footer.footer .nav-footer-right,
+  #quarto-footer .nav-footer-left,
+  #quarto-footer .nav-footer-right {
+    margin-bottom: 0.35rem !important;
+  }
+
+  footer.footer .nav-footer-center,
+  #quarto-footer .nav-footer-center {
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.2rem !important;
+  }
 }
 
 footer.footer .nav-footer-center nav {
@@ -506,8 +523,8 @@ footer.footer .nav-footer-center nav {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.2rem 0.35rem;
-  margin-bottom: 0.5rem;
+  gap: 0.1rem 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 footer.footer a,
@@ -515,9 +532,9 @@ footer.footer a,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  min-height: 28px;
-  padding: 0.15rem 0.35rem;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0.08rem 0.28rem;
   color: #ffd87a;
   text-decoration: underline;
 }
