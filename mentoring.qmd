@@ -98,7 +98,22 @@ if (!window.__mentorChartResizeBound) {
 		new ResizeObserver(scheduleMentorRedraw).observe(chartFigure);
 	}
 }
-const cleanField = (value) => { if (!value) return ""; const asText = String(value).replace(/<[^>]*>/g, " ").replace(/[{}]/g, "").replace(/\\[a-zA-Z]+\s*/g, "").replace(/\s+/g, " ").trim(); const decode = document.createElement("textarea"); decode.innerHTML = asText; return decode.value; };
+const cleanField = (value) => {
+	if (!value) return "";
+	const asText = String(value)
+		.replace(/<[^>]*>/g, " ")
+		.replace(/\\&/g, "&")
+		.replace(/\$?\\beta\$?/g, "β")
+		.replace(/\\textsc\{([^}]*)\}/g, (_, c) => c.toUpperCase())
+		.replace(/\\[a-zA-Z]+\s*(?=\{|\b)/g, "")
+		.replace(/[$]/g, "")
+		.replace(/[{}]/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
+	const decode = document.createElement("textarea");
+	decode.innerHTML = asText;
+	return decode.value;
+};
 const escapeHtml = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const sanitizeUrl = (value) => { try { const url = new URL(value, window.location.href); return ["http:", "https:"].includes(url.protocol) ? url.href : ""; } catch { return ""; } };
 const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -184,8 +184,12 @@ const cleanField = (value) => {
 	if (!value) return "";
 	const asText = String(value)
 		.replace(/<[^>]*>/g, " ")
+		.replace(/\\&/g, "&")
+		.replace(/\$?\\beta\$?/g, "β")
+		.replace(/\\textsc\{([^}]*)\}/g, (_, c) => c.toUpperCase())
+		.replace(/\\[a-zA-Z]+\s*(?=\{|\b)/g, "")
+		.replace(/[$]/g, "")
 		.replace(/[{}]/g, "")
-		.replace(/\\[a-zA-Z]+\s*/g, "")
 		.replace(/\s+/g, " ")
 		.trim();
 
