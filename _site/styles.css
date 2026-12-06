@@ -817,6 +817,52 @@ body.quarto-dark div.quarto-about-trestles .about-entity .about-link:focus-visib
   text-align: center;
 }
 
+/* Decorative CCG-logo microbe accent (bottom-right of cards) */
+.page-card,
+div.quarto-about-trestles .about-entity {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page-card::after,
+div.quarto-about-trestles .about-entity::after {
+  position: absolute;
+  z-index: -1;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  width: clamp(110px, 15vw, 160px);
+  aspect-ratio: 379 / 198;
+  content: "";
+  background: url("assets/ccg-microbe.png") no-repeat right bottom / contain;
+  opacity: 0.13;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+div.quarto-about-trestles .about-entity::after {
+  width: 130px;
+}
+
+body.quarto-dark .page-card::after,
+body.quarto-dark div.quarto-about-trestles .about-entity::after {
+  opacity: 0.16;
+}
+
+@media (max-width: 575.98px) {
+  .page-card::after {
+    width: 92px;
+    opacity: 0.1;
+  }
+}
+
+@media (forced-colors: active) {
+  .page-card::after,
+  div.quarto-about-trestles .about-entity::after {
+    display: none;
+  }
+}
+
 .page-card h1 {
   position: relative;
   margin: 0 0 1.1rem;

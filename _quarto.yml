@@ -4,6 +4,7 @@ project:
     - works.bib
     - mentoring.bib
     - assets/SPH-1-p3.jpg
+    - assets/ccg-microbe.png
     - assets/vendor/datatables/*
   post-render: fix-aria.py
 
