@@ -16,6 +16,12 @@ Carlos C. Goller, Ph.D.
 
 Carlos C. Goller is a Teaching Professor in the Department of Biological Sciences at North Carolina State University. His work brings together microbiology, genomics, course innovation, mentoring, and evidence-based teaching through research-rich learning experiences.
 
+::: {.home-hero-actions}
+<a class="home-button home-button-primary" href="teaching.html">Explore Teaching</a>
+<a class="home-button home-button-secondary" href="cv.html">Review CV</a>
+<a class="home-button home-button-secondary" href="contact.html">Connect</a>
+:::
+
 ::: {.home-chip-row}
 ::: {.home-chip}
 Teaching Professor · NC State University
@@ -26,12 +32,6 @@ Microbiology · Genomics · STEM Education
 ::: {.home-chip}
 Student mentoring · Open pedagogy · Academic leadership
 :::
-:::
-
-::: {.home-hero-actions}
-<a class="home-button home-button-primary" href="teaching.html">Explore Teaching</a>
-<a class="home-button home-button-secondary" href="cv.html">Review CV</a>
-<a class="home-button home-button-secondary" href="contact.html">Connect</a>
 :::
 :::
 
@@ -134,8 +134,15 @@ Professional snapshot
 :::
 :::
 
-::: {.home-section .home-section-band}
+::: {.home-section .home-section-band .home-explore}
 ::: {.section-inner}
+<nav class="explore-jump" aria-label="Explore site sections">
+<a href="#core-areas">Core areas</a>
+<a href="#student-support">Student support</a>
+<a href="#featured-links">Featured links</a>
+</nav>
+
+::: {#core-areas .explore-group}
 ::: {.section-kicker}
 Core areas
 :::
@@ -162,10 +169,8 @@ See teaching philosophy, course design, and evidence-based instructional practic
 :::
 :::
 :::
-:::
 
-::: {.home-section}
-::: {.section-inner}
+::: {#student-support .explore-group}
 ::: {.section-kicker}
 Student support
 :::
@@ -192,10 +197,8 @@ Workshops, leadership activities, and professional engagement highlights.
 :::
 :::
 :::
-:::
 
-::: {.home-section .home-section-band}
-::: {.section-inner}
+::: {#featured-links .explore-group}
 ::: {.section-kicker}
 Featured links
 :::
@@ -219,6 +222,7 @@ Use the contact page for collaboration, teaching, mentoring, or speaking inquiri
 Visit course and project sites that extend this academic portfolio into public-facing learning resources.
 
 [Browse featured links](about.html#selected-projects-and-resources)
+:::
 :::
 :::
 :::

@@ -1,0 +1,95 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var mobileQuery = window.matchMedia('(max-width: 991.98px)');
+
+  // 1. On small screens, move the reader-mode toggle out of the crowded header bar
+  //    into the collapsible menu, where it gets a visible text label. It moves back
+  //    on wider screens. The element (and its listeners) is moved, never cloned.
+  var tools = document.querySelector('#quarto-header .quarto-navbar-tools');
+  var toggle = tools && tools.querySelector('.quarto-reader-toggle');
+  var navList = document.querySelector('#navbarCollapse .navbar-nav');
+  if (toggle && navList) {
+    var label = document.createElement('span');
+    label.className = 'ccg-reader-label';
+    label.textContent = 'Focused reading mode';
+    toggle.appendChild(label);
+
+    var menuItem = document.createElement('li');
+    menuItem.className = 'nav-item ccg-reader-item';
+
+    var placeToggle = function () {
+      if (mobileQuery.matches) {
+        if (toggle.parentElement !== menuItem) {
+          menuItem.appendChild(toggle);
+          navList.appendChild(menuItem);
+        }
+        document.body.classList.add('ccg-reader-in-menu');
+      } else {
+        if (toggle.parentElement !== tools) {
+          tools.appendChild(toggle);
+          if (menuItem.parentElement) menuItem.parentElement.removeChild(menuItem);
+        }
+        document.body.classList.remove('ccg-reader-in-menu');
+      }
+    };
+    placeToggle();
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener('change', placeToggle);
+    } else if (mobileQuery.addListener) {
+      mobileQuery.addListener(placeToggle);
+    }
+  }
+
+  // 2. "On this page" disclosure for small screens, built from Quarto's sidebar TOC
+  //    (which is hidden below 992px). Uses a native <details> element so it is
+  //    keyboard and screen-reader accessible without extra ARIA.
+  var toc = document.getElementById('TOC');
+  var main = document.getElementById('quarto-document-content');
+  if (toc && main) {
+    var links = Array.prototype.filter.call(
+      toc.querySelectorAll('a.nav-link[data-scroll-target^="#"], a.nav-link[href^="#"]'),
+      function (a) { return (a.textContent || '').trim().length > 0; }
+    );
+    if (links.length >= 2) {
+      var details = document.createElement('details');
+      details.className = 'ccg-mobile-toc';
+      var summary = document.createElement('summary');
+      var titleEl = toc.querySelector('#toc-title');
+      summary.textContent = titleEl ? titleEl.textContent.trim() : 'On this page';
+      details.appendChild(summary);
+
+      var nav = document.createElement('nav');
+      nav.setAttribute('aria-label', 'On this page (mobile)');
+      var list = document.createElement('ul');
+      links.forEach(function (a) {
+        var li = document.createElement('li');
+        var depth = 0;
+        var parentUl = a.closest('ul');
+        while (parentUl && parentUl !== toc && toc.contains(parentUl)) {
+          depth += 1;
+          parentUl = parentUl.parentElement ? parentUl.parentElement.closest('ul') : null;
+        }
+        if (depth > 1) li.className = 'ccg-toc-sub';
+        var link = document.createElement('a');
+        link.href = a.getAttribute('data-scroll-target') || ('#' + (a.getAttribute('href') || '').split('#')[1]);
+        link.textContent = a.textContent.trim();
+        link.setAttribute('aria-label', a.getAttribute('aria-label') || (link.textContent + ' (on this page)'));
+        link.addEventListener('click', function () {
+          details.open = false;
+        });
+        li.appendChild(link);
+        list.appendChild(li);
+      });
+      nav.appendChild(list);
+      details.appendChild(nav);
+
+      var card = main.querySelector('.page-card');
+      if (card && card.parentElement) {
+        card.parentElement.insertBefore(details, card.nextSibling);
+      } else {
+        main.insertBefore(details, main.firstChild);
+      }
+    }
+  }
+});
+</script>

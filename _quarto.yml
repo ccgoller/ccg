@@ -23,27 +23,24 @@ website:
     logo-alt: CCG logo
     background: "#000000"
     left:
+      - text: "About"
+        icon: person
+        href: about.qmd
       - text: "Research"
         icon: search
-        href: research.qmd
-      - text: "Publications"
-        icon: journal-text
-        href: publications.qmd
+        menu:
+          - text: "Research"
+            icon: search
+            href: research.qmd
+          - text: "Publications"
+            icon: journal-text
+            href: publications.qmd
       - text: "Teaching"
         icon: mortarboard
-        href: teaching.qmd
-      - text: "CV"
-        icon: file-earmark-person
-        href: cv.qmd
-      - text: "Contact"
-        icon: envelope
-        href: contact.qmd
-    right:
-      - text: "More"
         menu:
-          - text: "About"
-            icon: person
-            href: about.qmd
+          - text: "Teaching"
+            icon: mortarboard
+            href: teaching.qmd
           - text: "Courses"
             icon: grid-3x3-gap
             href: courses.qmd
@@ -53,6 +50,12 @@ website:
           - text: "Professional Development"
             icon: briefcase
             href: professional-development.qmd
+      - text: "CV"
+        icon: file-earmark-person
+        href: cv.qmd
+      - text: "Contact"
+        icon: envelope
+        href: contact.qmd
   page-footer:
     background: "#111820"
     foreground: "#ffffff"
@@ -86,5 +89,6 @@ format:
     include-after-body:
       - aria-fix.html
       - reader-mode.html
+      - nav-enhance.html
     toc: false
 editor: source

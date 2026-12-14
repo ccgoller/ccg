@@ -2,7 +2,7 @@
 title: "Courses"
 subtitle: "Featured courses, course design, and teaching portfolio"
 page-layout: article
-toc: true
+toc: false
 toc-title: "On this page"
 ---
 

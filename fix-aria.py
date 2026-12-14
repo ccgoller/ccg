@@ -90,16 +90,21 @@ def _fix_header_nav_semantics(text: str, filename: str) -> str:
 
     header = re.sub(r'<i\b[^>]*\bclass="[^"]*\bbi\b[^"]*"[^>]*>', _fix_icon, header)
 
-    # 4. Change dropdown toggle #nav-menu-more from role="link" to role="button".
+    # 4. Convert every navbar dropdown toggle (#nav-menu-*) from <a href="#"> to semantic <button type="button">.
     def _fix_more_toggle(m: re.Match) -> str:
-        tag = m.group(0)
-        if 'role="link"' in tag:
-            tag = tag.replace('role="link"', 'role="button"')
-        elif "role=" not in tag:
-            tag = tag[:-1] + ' role="button">'
-        return tag
+        opening = m.group(1)
+        inner = m.group(2)
+        opening = re.sub(r'\s+href="[^"]*"', "", opening)
+        opening = re.sub(r'\s+role="[^"]*"', "", opening)
+        opening = re.sub(r"^<a\b", '<button type="button"', opening)
+        return f"{opening}{inner}</button>"
 
-    header = re.sub(r'<a\b[^>]*\bid="nav-menu-more"[^>]*>', _fix_more_toggle, header, count=1)
+    header = re.sub(
+        r'(<a\b[^>]*\bid="nav-menu-[^"]+"[^>]*>)(.*?)</a>',
+        _fix_more_toggle,
+        header,
+        flags=re.DOTALL,
+    )
 
     # 5. Make reader toggle an accessible button without empty href="".
     def _fix_reader_toggle(m: re.Match) -> str:
@@ -157,7 +162,7 @@ def _fix_header_nav_semantics(text: str, filename: str) -> str:
             count=1,
         )
 
-    # 8. Mark active dropdown item and parent "More" toggle on dropdown subpages.
+    # 8. Mark active dropdown item and its parent dropdown toggle on dropdown subpages.
     dropdown_href = f"./{filename}"
     dropdown_pattern = re.compile(
         r'<a\b([^>]*\bclass="[^"]*\bdropdown-item\b[^"]*"[^>]*\bhref="' + re.escape(dropdown_href) + r'"[^>]*)>'
@@ -179,7 +184,19 @@ def _fix_header_nav_semantics(text: str, filename: str) -> str:
                 tag = tag.replace('class="nav-link dropdown-toggle', 'class="nav-link dropdown-toggle active', 1)
             return tag
 
-        header = re.sub(r'<a\b[^>]*\bid="nav-menu-more"[^>]*>', _mark_more_active, header, count=1)
+        # Mark only the dropdown toggle whose menu contains the current page.
+        def _mark_parent_block(m: re.Match) -> str:
+            block = m.group(0)
+            if f'href="{dropdown_href}"' not in block:
+                return block
+            return re.sub(r'<(?:a|button)\b[^>]*\bid="nav-menu-[^"]+"[^>]*>', _mark_more_active, block, count=1)
+
+        header = re.sub(
+            r'<(?:a|button)\b[^>]*\bid="nav-menu-[^"]+"[^>]*>.*?</ul>',
+            _mark_parent_block,
+            header,
+            flags=re.DOTALL,
+        )
 
     return text[: header_match.start()] + header + text[header_match.end() :]
 

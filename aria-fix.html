@@ -67,26 +67,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Ensure the "More" dropdown toggle behaves as an accessible disclosure button
+  // Ensure every navbar dropdown toggle behaves as an accessible disclosure button
   // supporting Space in addition to Enter/ArrowDown and returning focus on Escape.
-  var moreToggle = document.getElementById('nav-menu-more');
-  if (moreToggle) {
-    moreToggle.setAttribute('role', 'button');
-    moreToggle.addEventListener('keydown', function (event) {
+  document.querySelectorAll('#quarto-header .dropdown-toggle[id^="nav-menu-"]').forEach(function (menuToggle) {
+    if (menuToggle.tagName !== 'BUTTON') {
+      menuToggle.setAttribute('role', 'button');
+    }
+    menuToggle.addEventListener('keydown', function (event) {
       if (event.key === ' ') {
         event.preventDefault();
-        moreToggle.click();
+        menuToggle.click();
       }
     });
-    var moreMenu = moreToggle.parentElement && moreToggle.parentElement.querySelector('.dropdown-menu');
-    if (moreMenu) {
-      moreMenu.addEventListener('keydown', function (event) {
+    var menu = menuToggle.parentElement && menuToggle.parentElement.querySelector('.dropdown-menu');
+    if (menu) {
+      menu.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
-          moreToggle.focus();
+          menuToggle.focus();
         }
       });
     }
-  }
+  });
 
   // Allow Escape to close the expanded mobile navbar collapse and return focus to the toggler.
   var navCollapse = document.getElementById('navbarCollapse');
