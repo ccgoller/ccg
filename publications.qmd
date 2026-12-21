@@ -44,13 +44,12 @@ The table below is generated from `works.bib` and supports instant search and co
 </div>
 
 <script>
-const drawBarChart = (canvasEl, labels, values, { rotateLabels = false, barColor = null } = {}) => {
+const drawBarChart = (canvasEl, labels, values, { rotateLabels = false } = {}) => {
 	const isDark = document.body.classList.contains("quarto-dark");
-	const primary = isDark ? "#fac800" : "#990000";
+	const barColors = ["#427e93", "#cc0000", "#fac800", "#008473"];
 	const textColor = isDark ? "#c9c9c9" : "#444444";
 	const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 	const axisColor = isDark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.18)";
-	const bar = barColor || primary;
 	if (!labels.length || !values.length) {
 		const ctx = canvasEl.getContext("2d");
 		ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
@@ -109,7 +108,7 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false, barColor
 		const x = padL + slot * i + barOffset;
 		const y = padT + cH - bH;
 
-		ctx.fillStyle = bar;
+		ctx.fillStyle = barColors[i % barColors.length];
 		ctx.fillRect(x, y, barW, bH);
 
 		if (val > 0) {
