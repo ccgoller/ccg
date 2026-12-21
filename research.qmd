@@ -28,7 +28,21 @@ Research interests span microbial physiology, metabolism, pathogenesis, and inte
 ::: {.contact-card}
 ### The Delftia Project
 
-[![Delftia logo](Delftialogo.png){fig-alt="Visit The Delftia Project website" width=260px}](https://delftia.org/)
-
 Supporting undergraduate research and discovery by exploring the genomic potential of *Delftia* spp.
+
+<div class="delftia-preview">
+  <a class="delftia-preview-link" href="https://delftia.org/" target="_blank" rel="noopener"
+     aria-label="Open The Delftia Project website in a new tab">
+    <img src="assets/courses/delftia-project.png"
+         alt="Preview of The Delftia Project website"
+         loading="lazy">
+  </a>
+  <div class="delftia-preview-caption">
+    <span>Website preview</span>
+    <a href="https://delftia.org/" target="_blank" rel="noopener">
+      Visit Delftia.org <span aria-hidden="true">↗</span>
+      <span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </div>
+</div>
 :::
