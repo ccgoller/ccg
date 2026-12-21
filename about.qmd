@@ -17,7 +17,18 @@ about:
 
 Carlos C. Goller is a Teaching Professor in the Department of Biological Sciences at North Carolina State University. His academic work connects microbiology, genomics, evidence-based teaching, open pedagogy, and student mentoring through research-rich learning environments.
 
-## Professional Summary
+<nav class="about-page-nav" aria-label="About page sections">
+  <p class="about-page-nav-title">On this page</p>
+  <ul>
+    <li><a href="#professional-summary">Professional summary</a></li>
+    <li><a href="#current-appointment">Current appointment</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#selected-projects-and-resources">Projects and resources</a></li>
+  </ul>
+</nav>
+
+## Professional Summary {#professional-summary}
 
 Carlos develops learning experiences that help students participate in authentic scientific inquiry while building confidence, communication skills, and a sense of belonging in STEM. His work spans microbiology, biotechnology, genomics, and biology education, with an emphasis on collaborative teaching practice and public-facing educational resources.
 
@@ -28,11 +39,11 @@ Key areas of focus include:
 - Open educational resources and accessible course design
 - Student mentoring, professional growth, and scientific identity development
 
-## Current Appointment
+## Current Appointment {#current-appointment}
 
 Carlos currently serves as Teaching Professor in the Department of Biological Sciences at North Carolina State University in Raleigh, North Carolina.
 
-## Education
+## Education {#education}
 
 ### North Carolina State University
 
@@ -64,13 +75,13 @@ Worcester, MA
 B.S. in Biology and Biotechnology  
 August 1998 - May 2002
 
-## Experience
+## Experience {#experience}
 
 - Teaching Professor, North Carolina State University Department of Biological Sciences, 2024 - Present
 - Associate Teaching Professor, North Carolina State University Department of Biological Sciences, 2019 - 2024
 - Assistant Teaching Professor, North Carolina State University Department of Biological Sciences, 2015 - 2019
 
-## Selected Projects and Resources
+## Selected Projects and Resources {#selected-projects-and-resources}
 
 - [BSC 495: The Hidden World's Code](https://ccgoller.github.io/bsc-fungal-genomics-lab/)
 - [MB 360: Microbial Metabolism](https://ccgoller.github.io/mb360workbook/)
