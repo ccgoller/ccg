@@ -35,7 +35,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     </div>
     <div class="course-logo">
       <a href="https://go.ncsu.edu/outbreak" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-        <span class="course-icon bi bi-globe-americas" aria-hidden="true"></span>
+        <img src="assets/courses/HON312logo.png" alt="" loading="lazy">
       </a>
     </div>
   </div>
