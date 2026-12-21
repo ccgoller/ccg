@@ -657,7 +657,10 @@ main :is(h1, h2, h3, h4, [id], a, button, input, select, textarea, [tabindex]) {
 }
 
 main.about-main-landmark {
+  grid-column: screen-start / screen-end;
+  width: min(72rem, calc(100% - 2rem));
   min-width: 0;
+  margin-inline: auto;
   overflow-wrap: break-word;
 }
 
@@ -695,14 +698,14 @@ div.quarto-about-trestles .about-entity {
 
 @media (min-width: 992px) {
   div.quarto-about-trestles .about-entity {
-    flex: 0 0 min(280px, 24%);
+    flex: 0 0 clamp(230px, 24%, 280px);
     position: sticky;
     top: calc(var(--quarto-navbar-height, 6rem) + 1.5rem);
   }
 }
 
 div.quarto-about-trestles .about-entity img.about-image {
-  width: min(100%, 240px) !important;
+  width: min(100%, clamp(160px, 35vw, 280px)) !important;
   margin-bottom: 1rem;
   border-radius: 14px;
   box-shadow: 0 10px 24px rgba(23, 32, 38, 0.12);
@@ -889,7 +892,7 @@ body.quarto-dark .about-page-nav a:focus-visible {
 
 div.quarto-about-trestles #education {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
 }
 
@@ -913,12 +916,6 @@ div.quarto-about-trestles #education > section.level3 h3 {
 
 div.quarto-about-trestles #education > section.level3 p:last-child {
   margin-bottom: 0;
-}
-
-@media (max-width: 767.98px) {
-  div.quarto-about-trestles #education {
-    grid-template-columns: 1fr;
-  }
 }
 
 body.quarto-dark div.quarto-about-trestles .about-entity,
