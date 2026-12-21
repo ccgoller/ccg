@@ -512,7 +512,9 @@ footer.footer .footer-logo-link,
   min-width: 0;
   min-height: 0;
   margin-bottom: 0.35rem;
-  padding: 0;
+  padding: 0.35rem;
+  border-radius: 8px;
+  background: #fff;
   line-height: 0;
 }
 
@@ -521,7 +523,6 @@ footer.footer .footer-logo-link img,
   display: block;
   width: 76px;
   height: auto;
-  opacity: 0.9;
 }
 
 @media (max-width: 767.98px) {
@@ -658,6 +659,14 @@ main :is(h1, h2, h3, h4, [id], a, button, input, select, textarea, [tabindex]) {
 main.about-main-landmark {
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+@media (min-width: 992px) {
+  #quarto-content > main.about-main-landmark {
+    grid-column: screen-start-inset / screen-end-inset;
+    width: min(100%, 1500px);
+    justify-self: center;
+  }
 }
 
 div.quarto-about-trestles {
@@ -953,17 +962,16 @@ body.quarto-dark div.quarto-about-trestles .about-entity .about-link:focus-visib
 .delftia-preview-link {
   display: block;
   overflow: hidden;
+  padding: 1.5rem;
   background: #ffffff;
   text-decoration: none;
 }
 
 .delftia-preview-link img {
   display: block;
-  width: 100%;
-  max-height: 330px;
+  width: min(100%, 364px);
+  height: auto;
   margin: 0 auto;
-  object-fit: cover;
-  object-position: center 22%;
   transition: transform 0.25s ease;
 }
 
@@ -999,10 +1007,6 @@ body.quarto-dark div.quarto-about-trestles .about-entity .about-link:focus-visib
   .delftia-preview-caption {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .delftia-preview-link img {
-    max-height: 240px;
   }
 }
 
@@ -2185,6 +2189,26 @@ body.quarto-dark .course-card,
 body.quarto-dark .contact-cta {
   border-color: #33424f;
   background: #1a2530;
+}
+
+.research-card {
+  border-top: 6px solid var(--research-accent);
+}
+
+.research-card-delftia {
+  --research-accent: var(--card-accent-crimson);
+}
+
+.research-card-dber {
+  --research-accent: var(--card-accent-gold);
+}
+
+.research-card-sotl {
+  --research-accent: var(--card-accent-maroon);
+}
+
+body.quarto-dark .research-card {
+  border-top-color: var(--research-accent);
 }
 
 body.quarto-dark .feature h3 .bi,

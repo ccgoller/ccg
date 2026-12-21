@@ -5,6 +5,7 @@ project:
     - mentoring.bib
     - assets/SPH-1-p3.jpg
     - assets/ccg-microbe.png
+    - assets/courses/delftia-project.png
     - assets/vendor/datatables/*
   post-render: fix-aria.py
 
