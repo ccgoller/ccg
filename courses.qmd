@@ -71,7 +71,7 @@ These cards highlight current courses. Use a linked title or **Visit Course** bu
     </div>
     <div class="course-logo">
       <a href="https://go.ncsu.edu/lsc170" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-        <img src="assets/courses/delftia-project.png" alt="" loading="lazy">
+        <img src="assets/courses/lsc170.png" alt="" loading="lazy">
       </a>
     </div>
   </div>
