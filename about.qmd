@@ -28,6 +28,7 @@ Carlos C. Goller is a Teaching Professor in the Department of Biological Science
   </ul>
 </nav>
 
+::: {.about-overview-grid}
 ## Professional Summary {#professional-summary}
 
 Carlos develops learning experiences that help students participate in authentic scientific inquiry while building confidence, communication skills, and a sense of belonging in STEM. His work spans microbiology, biotechnology, genomics, and biology education, with an emphasis on collaborative teaching practice and public-facing educational resources.
@@ -42,6 +43,7 @@ Key areas of focus include:
 ## Current Appointment {#current-appointment}
 
 Carlos currently serves as Teaching Professor in the Department of Biological Sciences at North Carolina State University in Raleigh, North Carolina.
+:::
 
 ## Education {#education}
 
@@ -75,6 +77,7 @@ Worcester, MA
 B.S. in Biology and Biotechnology  
 August 1998 - May 2002
 
+::: {.about-detail-grid}
 ## Experience {#experience}
 
 - Teaching Professor, North Carolina State University Department of Biological Sciences, 2024 - Present
@@ -87,3 +90,4 @@ August 1998 - May 2002
 - [MB 360: Microbial Metabolism](https://ccgoller.github.io/mb360workbook/)
 - [The Delftia Project](https://delftia.org/)
 - [Gordy-Goller Lab](https://ccgoller.github.io/cgs/)
+:::

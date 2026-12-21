@@ -14,21 +14,47 @@ Research in the Goller academic portfolio connects microbiology, genomics, bioin
 
 ## Research Overview
 
-Research interests span microbial physiology, metabolism, pathogenesis, and integrative biology, with an emphasis on connecting scientific inquiry to meaningful student participation.
+My research brings together microbial discovery and biology education. I focus on the *Delftia* project and on understanding and improving how biology is taught and learned.
 
-## Current Directions
+## Delftia Research
 
-- Microbiology and genomics-centered scholarship
-- Discovery-driven student learning experiences
-- Research-informed teaching and mentoring
-- Interdisciplinary scientific collaboration, teamwork, and leadership
-
-## Featured Research
-
-::: {.contact-card}
+::: {.contact-card .research-card .research-card-delftia}
 ### The Delftia Project
 
-[![Delftia logo](Delftialogo.png){fig-alt="Visit The Delftia Project website" width=260px}](https://delftia.org/)
+The [Delftia.org](https://delftia.org/) project engages undergraduate researchers in exploring the genomic potential of *Delftia* species. Visit the project site to learn more about this discovery-centered research.
 
-Supporting undergraduate research and discovery by exploring the genomic potential of *Delftia* spp.
+<div class="delftia-preview">
+  <a class="delftia-preview-link" href="https://delftia.org/" target="_blank" rel="noopener"
+     aria-label="Open The Delftia Project website in a new tab">
+    <img src="assets/courses/delftia-project.png"
+         alt="The Delftia Project logo"
+         loading="lazy">
+  </a>
+  <div class="delftia-preview-caption">
+    <span>The Delftia Project</span>
+    <a href="https://delftia.org/" target="_blank" rel="noopener">
+      Visit Delftia.org <span aria-hidden="true">↗</span>
+      <span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </div>
+</div>
+
 :::
+
+## Educational Research
+
+My educational research examines biology teaching and learning through both discipline-based education research and the scholarship of teaching and learning.
+
+:::: {.contact-grid}
+::: {.contact-card .research-card .research-card-dber}
+### Discipline-Based Education Research (DBER)
+
+DBER applies the methods and perspectives of a scientific discipline to study how students learn within that field. In biology, it can inform evidence-based approaches to teaching, learning, and assessment.
+:::
+
+::: {.contact-card .research-card .research-card-sotl}
+### Scholarship of Teaching and Learning (SoTL)
+
+SoTL is the systematic study of teaching and student learning in a specific course or educational context. It uses evidence and reflection to understand and improve learning experiences.
+:::
+::::
