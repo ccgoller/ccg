@@ -14,21 +14,14 @@ Research in the Goller academic portfolio connects microbiology, genomics, bioin
 
 ## Research Overview
 
-Research interests span microbial physiology, metabolism, pathogenesis, and integrative biology, with an emphasis on connecting scientific inquiry to meaningful student participation.
+My research brings together microbial discovery and biology education. I focus on the *Delftia* project and on understanding and improving how biology is taught and learned.
 
-## Current Directions
-
-- Microbiology and genomics-centered scholarship
-- Discovery-driven student learning experiences
-- Research-informed teaching and mentoring
-- Interdisciplinary scientific collaboration, teamwork, and leadership
-
-## Featured Research
+## Delftia Research
 
 ::: {.contact-card}
 ### The Delftia Project
 
-Supporting undergraduate research and discovery by exploring the genomic potential of *Delftia* spp.
+The [Delftia.org](https://delftia.org/) project engages undergraduate researchers in exploring the genomic potential of *Delftia* species. Visit the project site to learn more about this discovery-centered research.
 
 <div class="delftia-preview">
   <a class="delftia-preview-link" href="https://delftia.org/" target="_blank" rel="noopener"
@@ -46,3 +39,21 @@ Supporting undergraduate research and discovery by exploring the genomic potenti
   </div>
 </div>
 :::
+
+## Educational Research
+
+My educational research examines biology teaching and learning through both discipline-based education research and the scholarship of teaching and learning.
+
+:::: {.contact-grid}
+::: {.contact-card}
+### Discipline-Based Education Research (DBER)
+
+DBER applies the methods and perspectives of a scientific discipline to study how students learn within that field. In biology, it can inform evidence-based approaches to teaching, learning, and assessment.
+:::
+
+::: {.contact-card}
+### Scholarship of Teaching and Learning (SoTL)
+
+SoTL is the systematic study of teaching and student learning in a specific course or educational context. It uses evidence and reflection to understand and improve learning experiences.
+:::
+::::

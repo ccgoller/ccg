@@ -60,6 +60,7 @@ website:
     background: "#111820"
     foreground: "#ffffff"
     left: >-
+      <a class="footer-logo-link" href="index.html" aria-label="Carlos C. Goller home"><img src="CCG-nobkg.png" alt=""></a><br>
       <strong>Carlos C. Goller, Ph.D.</strong><br>
       Teaching Professor · North Carolina State University
     center: >-
