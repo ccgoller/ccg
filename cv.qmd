@@ -33,7 +33,7 @@ Carlos C. Goller is a Teaching Professor in the Department of Biological Science
 
 ## Contact and Professional Profiles
 
-::: { .branded-table-scroll role="region" aria-label="Contact and professional profiles" tabindex="0" }
+::: { .branded-table-scroll .table-accent-red role="region" aria-label="Contact and professional profiles" tabindex="0" }
 
 | Type | Details |
 |---|---|
@@ -46,7 +46,7 @@ Carlos C. Goller is a Teaching Professor in the Department of Biological Science
 
 ## Education and Training
 
-::: { .branded-table-scroll role="region" aria-label="Education and training" tabindex="0" }
+::: { .branded-table-scroll .table-accent-yellow role="region" aria-label="Education and training" tabindex="0" }
 
 | Institution | Location | Degree / Training | Focus | Dates |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Carlos C. Goller is a Teaching Professor in the Department of Biological Science
 
 ## Academic Appointments
 
-::: { .branded-table-scroll role="region" aria-label="Academic appointments" tabindex="0" }
+::: { .branded-table-scroll .table-accent-teal role="region" aria-label="Academic appointments" tabindex="0" }
 
 | Title | Institution | Dates |
 |---|---|---|

@@ -38,7 +38,7 @@ Professional learning focuses on practical skills and evidence-based approaches 
 
 ## Certifications and Credentials
 
-::: { .branded-table-scroll role="region" aria-label="Certifications and credentials" tabindex="0" }
+::: { .branded-table-scroll .table-accent-teal role="region" aria-label="Certifications and credentials" tabindex="0" }
 
 | Credential | Count |
 |---|---:|
