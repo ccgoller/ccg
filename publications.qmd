@@ -20,11 +20,11 @@ The table below is generated from `works.bib` and supports instant search and co
 <noscript><p>JavaScript is required for the interactive table. <a href="works.bib">Download the publications bibliography (BibTeX)</a>.</p></noscript>
 
 <figure class="chart-figure" aria-labelledby="pub-chart-title">
-	<h2 id="pub-chart-title">Publications per year</h2>
-	<div class="chart-scroll" role="region" aria-label="Publications chart, scroll horizontally to see all years" tabindex="0">
-	<canvas id="pub-chart" width="640" height="300" role="img" aria-label="Bar chart showing number of publications per year" aria-describedby="pub-chart-caption"></canvas>
-	</div>
-	<figcaption id="pub-chart-caption" class="chart-caption"></figcaption>
+<h2 id="pub-chart-title">Publications per year</h2>
+<div class="chart-scroll" role="region" aria-label="Publications chart, scroll horizontally to see all years" tabindex="0">
+<canvas id="pub-chart" width="640" height="300" role="img" aria-label="Bar chart showing number of publications per year" aria-describedby="pub-chart-caption"></canvas>
+</div>
+<figcaption id="pub-chart-caption" class="chart-caption"></figcaption>
 </figure>
 
 <div id="pub-filters" style="display:none"></div>
