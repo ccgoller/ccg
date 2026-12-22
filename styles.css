@@ -1222,6 +1222,7 @@ figure.chart-figure canvas {
   display: block;
   width: 100%;
   max-width: 100%;
+  min-height: 250px;
   height: auto;
 }
 
@@ -1435,6 +1436,7 @@ main.content table {
   container-name: branded-table;
   --table-row-even: var(--surface-band);
   --table-row-hover: var(--table-row-even);
+  --table-header: var(--table-highlight, var(--graph-blue));
   width: 100%;
   max-width: 100%;
   margin: 0 0 1.5rem;
@@ -1455,9 +1457,18 @@ body.quarto-dark .branded-table-scroll {
   background: #17232d;
 }
 
-.table-accent-red { --table-highlight: var(--graph-red); }
-.table-accent-yellow { --table-highlight: var(--graph-yellow); }
-.table-accent-teal { --table-highlight: var(--graph-teal); }
+.table-accent-red {
+  --table-highlight: var(--graph-red);
+  --table-header: var(--graph-red);
+}
+.table-accent-yellow {
+  --table-highlight: var(--graph-yellow);
+  --table-header: var(--graph-yellow);
+}
+.table-accent-teal {
+  --table-highlight: var(--graph-teal);
+  --table-header: var(--graph-teal);
+}
 
 .branded-table-scroll .table {
   --bs-table-bg: transparent;
@@ -1476,9 +1487,9 @@ body.quarto-dark .branded-table-scroll {
 
 .branded-table-scroll thead th {
   padding: clamp(0.55rem, 0.4rem + 0.5cqi, 0.85rem) clamp(0.55rem, 0.35rem + 0.6cqi, 1rem);
-  border-color: var(--table-accent);
-  border-bottom: 1px solid var(--table-accent);
-  background-color: var(--table-accent);
+  border-color: var(--table-header);
+  border-bottom: 1px solid var(--table-header);
+  background-color: var(--table-header);
   color: #ffffff;
   font-weight: 700;
   vertical-align: bottom;
@@ -3073,8 +3084,8 @@ body.ccg-reader-mode .detail-item:last-child {
 }
 
 main table thead th {
-  border-color: var(--table-accent);
-  background-color: var(--table-accent);
+  border-color: var(--table-header, var(--table-accent));
+  background-color: var(--table-header, var(--table-accent));
   color: #ffffff;
 }
 
