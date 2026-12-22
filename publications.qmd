@@ -64,21 +64,28 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false } = {}) =
 	const compact = containerWidth < 520;
 	const W = Math.max(containerWidth, labels.length * 38 + 64);
 	const autoRotate = rotateLabels || (containerWidth < 560 && labels.some((lbl) => String(lbl).length > 6));
-	const padB = autoRotate ? (compact ? 86 : 72) : (compact ? 58 : 48);
-	const H = compact ? 250 : 300;
+	const fontSize = compact ? 14 : 16;
+	const ctx = canvasEl.getContext("2d");
+	ctx.font = `${fontSize}px sans-serif`;
+	const longestLabelWidth = Math.max(...labels.map((label) => ctx.measureText(String(label)).width));
+	const rotatedLabelHeight = autoRotate
+		? Math.ceil((longestLabelWidth * Math.sin(Math.PI / 4)) + (fontSize * Math.cos(Math.PI / 4)))
+		: fontSize;
 	const padL = compact ? 40 : 48;
 	const padR = compact ? 12 : 16;
-	const padT = compact ? 24 : 30;
+	const padT = Math.max(compact ? 24 : 30, fontSize * 2);
+	const padB = autoRotate
+		? Math.max(compact ? 86 : 72, rotatedLabelHeight + 26)
+		: Math.max(compact ? 58 : 48, fontSize + 32);
+	const H = Math.max(compact ? 250 : 300, padT + padB + 140);
 	const cW = W - padL - padR;
 	const cH = H - padT - padB;
-	const fontSize = compact ? 14 : 16;
 
 	canvasEl.width = W * dpr;
 	canvasEl.height = H * dpr;
 	canvasEl.style.width = W + "px";
 	canvasEl.style.height = H + "px";
 
-	const ctx = canvasEl.getContext("2d");
 	ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 	ctx.clearRect(0, 0, W, H);
 
@@ -119,7 +126,8 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false } = {}) =
 			ctx.fillStyle = textColor;
 			ctx.font = `${fontSize}px sans-serif`;
 			ctx.textAlign = "center";
-			ctx.fillText(val, x + barW / 2, Math.max(y - 5, padT + 12));
+			ctx.textBaseline = "alphabetic";
+			ctx.fillText(val, x + barW / 2, y >= padT + fontSize + 8 ? y - 6 : padT + fontSize);
 		}
 
 		ctx.save();
