@@ -1464,6 +1464,7 @@ body.quarto-dark .branded-table-scroll {
 .table-accent-yellow {
   --table-highlight: var(--graph-yellow);
   --table-header: var(--graph-yellow);
+  --table-header-text: #111820;
 }
 .table-accent-teal {
   --table-highlight: var(--graph-teal);
@@ -1490,7 +1491,7 @@ body.quarto-dark .branded-table-scroll {
   border-color: var(--table-header);
   border-bottom: 1px solid var(--table-header);
   background-color: var(--table-header);
-  color: #ffffff;
+  color: var(--table-header-text, #ffffff);
   font-weight: 700;
   vertical-align: bottom;
   white-space: nowrap;
@@ -3086,7 +3087,7 @@ body.ccg-reader-mode .detail-item:last-child {
 main table thead th {
   border-color: var(--table-header, var(--table-accent));
   background-color: var(--table-header, var(--table-accent));
-  color: #ffffff;
+  color: var(--table-header-text, #ffffff);
 }
 
 main table thead :focus-visible,
