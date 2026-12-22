@@ -24,19 +24,16 @@ My research brings together microbial discovery and biology education. I focus o
 The [Delftia.org](https://delftia.org/) project engages undergraduate researchers in exploring the genomic potential of *Delftia* species. Visit the project site to learn more about this discovery-centered research.
 
 <div class="delftia-preview">
-  <a class="delftia-preview-link" href="https://delftia.org/" target="_blank" rel="noopener"
-     aria-label="Open The Delftia Project website in a new tab">
+  <a class="delftia-preview-link" href="https://delftia.org/" target="_blank" rel="noopener">
     <img src="assets/courses/delftia-project.png"
          alt="The Delftia Project logo"
          loading="lazy">
+    <span class="delftia-preview-copy">
+      <strong>Explore The Delftia Project</strong>
+      <span>Discover undergraduate research into the genomes and biology of <em>Delftia</em> species.</span>
+      <span>Visit Delftia.org <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+    </span>
   </a>
-  <div class="delftia-preview-caption">
-    <span>The Delftia Project</span>
-    <a href="https://delftia.org/" target="_blank" rel="noopener">
-      Visit Delftia.org <span aria-hidden="true">↗</span>
-      <span class="visually-hidden"> (opens in a new tab)</span>
-    </a>
-  </div>
 </div>
 
 :::

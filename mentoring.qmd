@@ -19,7 +19,8 @@ The table below is generated from `mentoring.bib` and supports instant search an
 <div id="mentor-load-status" role="status" aria-live="polite">Loading mentoring records from mentoring.bib...</div>
 <noscript><p>JavaScript is required for the interactive table. <a href="mentoring.bib">Download the mentoring bibliography (BibTeX)</a>.</p></noscript>
 
-<figure class="chart-figure" aria-label="Bar chart: mentees by category">
+<figure class="chart-figure" aria-labelledby="mentor-chart-title">
+	<h2 id="mentor-chart-title">Mentees by category</h2>
 	<canvas id="mentor-chart" role="img" aria-label="Bar chart showing number of mentees by category" aria-describedby="mentor-chart-caption"></canvas>
 	<figcaption id="mentor-chart-caption" class="chart-caption"></figcaption>
 </figure>
@@ -57,14 +58,14 @@ const drawBarChart = (canvasEl, labels, values) => {
 	const W = Math.max(canvasEl.parentElement?.clientWidth || 640, 1);
 	const compact = W < 520;
 	const verticalLabels = W < 560;
-	const H = compact ? 320 : 300;
 	const padL = compact ? 40 : 48;
 	const padR = compact ? 12 : 16;
 	const padT = 30;
-	const fontSize = compact ? 11 : 12;
+	const fontSize = compact ? 14 : 16;
 	const ctx = canvasEl.getContext("2d");
 	ctx.font = `${fontSize}px sans-serif`;
 	const padB = verticalLabels ? Math.ceil(Math.max(...labels.map((label) => ctx.measureText(label).width))) + 20 : 48;
+	const H = Math.max(compact ? 320 : 300, padB + padT + 170);
 	const cW = W - padL - padR;
 	const cH = H - padT - padB;
 	canvasEl.width = W * dpr; canvasEl.height = H * dpr; canvasEl.style.width = W + "px"; canvasEl.style.height = H + "px";

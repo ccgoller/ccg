@@ -19,8 +19,11 @@ The table below is generated from `works.bib` and supports instant search and co
 <div id="pub-load-status" role="status" aria-live="polite">Loading publications from works.bib...</div>
 <noscript><p>JavaScript is required for the interactive table. <a href="works.bib">Download the publications bibliography (BibTeX)</a>.</p></noscript>
 
-<figure class="chart-figure" aria-label="Bar chart: publications per year">
+<figure class="chart-figure" aria-labelledby="pub-chart-title">
+	<h2 id="pub-chart-title">Publications per year</h2>
+	<div class="chart-scroll" role="region" aria-label="Publications chart, scroll horizontally to see all years" tabindex="0">
 	<canvas id="pub-chart" role="img" aria-label="Bar chart showing number of publications per year" aria-describedby="pub-chart-caption"></canvas>
+	</div>
 	<figcaption id="pub-chart-caption" class="chart-caption"></figcaption>
 </figure>
 
@@ -57,9 +60,10 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false } = {}) =
 	}
 
 	const dpr = window.devicePixelRatio || 1;
-	const W = Math.max(canvasEl.parentElement?.clientWidth || 640, 1);
-	const compact = W < 520;
-	const autoRotate = rotateLabels || (W < 560 && labels.some((lbl) => String(lbl).length > 6));
+	const containerWidth = canvasEl.parentElement?.clientWidth || 640;
+	const compact = containerWidth < 520;
+	const W = Math.max(containerWidth, labels.length * 38 + 64);
+	const autoRotate = rotateLabels || (containerWidth < 560 && labels.some((lbl) => String(lbl).length > 6));
 	const padB = autoRotate ? (compact ? 86 : 72) : (compact ? 58 : 48);
 	const H = compact ? 250 : 300;
 	const padL = compact ? 40 : 48;
@@ -67,7 +71,7 @@ const drawBarChart = (canvasEl, labels, values, { rotateLabels = false } = {}) =
 	const padT = compact ? 24 : 30;
 	const cW = W - padL - padR;
 	const cH = H - padT - padB;
-	const fontSize = compact ? 11 : 12;
+	const fontSize = compact ? 14 : 16;
 
 	canvasEl.width = W * dpr;
 	canvasEl.height = H * dpr;
