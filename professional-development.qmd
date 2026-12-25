@@ -29,7 +29,7 @@ Professional learning focuses on practical skills and evidence-based approaches 
 
 | Category | Examples | Count |
 |---|---|---:|
-| Quality Matters (QM) workshops and courses | Applying/Designing/Improving Online Courses, Peer Reviewer Course, UDL 3.0, Accessibility, and Generative AI series ([Credly profile](https://www.credly.com/users/ccgoller)) | 23 |
+| Quality Matters (QM) workshops and courses | Applying/Designing/Improving Online Courses, Peer Reviewer Course, UDL 3.0, Accessibility, and Generative AI series ([Credly profile](https://www.credly.com/users/ccgoller)) | 36 |
 | Other named pedagogy workshops/programs | WolfSNAPS: Online Course Design Series (NC State DELTA), Exploring: Digital Assignments & Assessments (NC State DELTA), Assessment Skills in Biology Levels 1–3 (Johnson County Community College), Packways Recognized High-Impact Experience (NC State), Inclusive Excellence Certificate (NC State), ASM Biology Scholars, Summer Institute on Scientific Teaching, Science CaseNet & NCCSTS, and POGIL | 11 |
 | Teaching and education fellowships | PALM, NSF ENCOUR, NSF TAPESTRy, NSF OCELOTS, NSF BioGraphI, NC State OFE Faculty Fellow, and NC State DELTA Course Quality Research Fellow | 7 |
 | **Total named workshops, programs, and fellowships** | Combined QM workshops, pedagogy programs, and fellowships listed above | **41** |
