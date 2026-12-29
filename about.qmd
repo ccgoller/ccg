@@ -13,6 +13,9 @@ about:
     - icon: github
       text: GitHub
       href: https://github.com/ccgoller
+    - icon: globe
+      text: Website
+      href: https://ccgoller.github.io/ccg/
 ---
 
 Carlos C. Goller is a Teaching Professor in the Department of Biological Sciences at North Carolina State University. His academic work connects microbiology, genomics, evidence-based teaching, open pedagogy, and student mentoring through research-rich learning environments.
