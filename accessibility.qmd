@@ -1,0 +1,32 @@
+---
+title: "Accessibility"
+subtitle: "Keyboard navigation tips"
+page-layout: article
+---
+
+::: {.page-card}
+# Accessibility {.unnumbered .unlisted}
+
+This site is built to be used with a keyboard, screen reader, or pointer. Tips below help you move around quickly.
+:::
+
+## Keyboard navigation tips
+
+::: {.keyboard-tips}
+| Action | Keys |
+|:--|:--|
+| Move to the next or previous link or control | <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> |
+| Skip straight to the main content | <kbd>Tab</kbd> once after the page loads, then <kbd>Enter</kbd> on "Skip to main content" |
+| Open a menu (Research, Teaching) | <kbd>Enter</kbd>, <kbd>Space</kbd>, or <kbd>↓</kbd> on the menu button |
+| Move between menu items | <kbd>↓</kbd> / <kbd>↑</kbd> |
+| Close a menu and return to its button | <kbd>Esc</kbd> |
+| Open the mobile menu | <kbd>Enter</kbd> or <kbd>Space</kbd> on the menu button; <kbd>Esc</kbd> closes it |
+| Search the site | <kbd>Tab</kbd> to the search button, then <kbd>Enter</kbd>; <kbd>Esc</kbd> closes search |
+| Toggle focused reading mode | <kbd>Tab</kbd> to the reading-mode button, then <kbd>Enter</kbd> or <kbd>Space</kbd> |
+| Scroll a wide table sideways | <kbd>Tab</kbd> to the table, then <kbd>←</kbd> / <kbd>→</kbd> |
+| Return to the top of the page | <kbd>Tab</kbd> to "Back to top", then <kbd>Enter</kbd> |
+:::
+
+## Feedback
+
+If you run into a barrier, please [email me](mailto:ccgoller@ncsu.edu) and I will fix it.

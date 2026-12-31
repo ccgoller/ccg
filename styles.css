@@ -3819,3 +3819,52 @@ body.quarto-dark .course-card:focus-within {
     outline: 3px solid CanvasText;
   }
 }
+
+/* ── Navbar overlap guards ───────────────────────────────── */
+#quarto-header .navbar .dropdown-menu {
+  z-index: 1060;
+  max-height: calc(100vh - var(--quarto-navbar-height, 6.5rem) - 1rem);
+  overflow-y: auto;
+}
+
+/* Between the collapse breakpoint and wide desktops the full menu is tight:
+   keep each item on one line and shrink the brand so nothing overlaps. */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  #quarto-header .navbar .navbar-nav .nav-link {
+    white-space: nowrap;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  #quarto-header .navbar .navbar-brand-container {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-right: 0.5rem !important;
+  }
+
+  #quarto-header .navbar .navbar-title {
+    font-size: 0.95rem;
+    white-space: normal;
+    line-height: 1.2;
+    padding: 0.5rem 0.25rem;
+  }
+
+  #quarto-header .navbar .navbar-brand-logo img {
+    height: 34px;
+  }
+}
+
+/* ── Keyboard tips page ──────────────────────────────────── */
+.keyboard-tips kbd {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.keyboard-tips th,
+.keyboard-tips td {
+  vertical-align: top;
+}
