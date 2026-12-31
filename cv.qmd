@@ -1,132 +1,203 @@
 ---
 title: "CV"
-subtitle: "Academic credentials, teaching portfolio, and professional summary"
+subtitle: "Curriculum vitae of Carlos C. Goller, Ph.D."
+description: "Curriculum vitae of Carlos C. Goller, Ph.D.: education, appointments, teaching, research, publications, mentoring, and professional development."
 page-layout: article
 toc: true
+toc-depth: 3
 toc-title: "On this page"
+body-classes: cv-page
+filters:
+  - cv-bib.lua
 ---
 
-::: {.page-card}
-# CV {.unnumbered .unlisted}
+::: {.page-card .cv-header}
+[Curriculum Vitae]{.cv-kicker}
 
-A comprehensive web-friendly CV for Carlos C. Goller, Ph.D., with academic credentials, teaching experience, research, and professional development.
+# Carlos C. Goller, Ph.D. {.unnumbered .unlisted}
+
+Teaching Professor · Department of Biological Sciences  
+North Carolina State University · Raleigh, North Carolina
+
+```{=html}
+<ul class="cv-contact" aria-label="Contact and professional profiles">
+  <li><span class="cv-contact-label">Email</span> <a href="mailto:ccgoller@ncsu.edu">ccgoller@ncsu.edu</a></li>
+  <li><span class="cv-contact-label">LinkedIn</span> <a href="https://linkedin.com/in/ccgoller">linkedin.com/in/ccgoller</a></li>
+  <li><span class="cv-contact-label">GitHub</span> <a href="https://github.com/ccgoller">github.com/ccgoller</a></li>
+  <li><span class="cv-contact-label">Website</span> <a href="https://ccgoller.github.io/ccg/">ccgoller.github.io/ccg</a></li>
+</ul>
+```
 :::
 
-::: {.callout-note}
-**Download:** [PDF CV](https://go.ncsu.edu/goller)  
-**Related pages:** [Publications](publications.qmd), [Teaching](teaching.qmd), [Research](research.qmd), [Mentoring](mentoring.qmd), [Contact](contact.qmd)
-:::
+```{=html}
+<div class="cv-actions" role="group" aria-label="CV downloads and print options">
+  <button type="button" class="cv-action cv-action-primary" id="cv-print-button" hidden>
+    <i class="bi bi-printer" aria-hidden="true"></i> Print or save as PDF
+  </button>
+  <a class="cv-action" href="https://go.ncsu.edu/goller">
+    <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Complete CV document
+  </a>
+  <a class="cv-action" href="works.bib" download>
+    <i class="bi bi-download" aria-hidden="true"></i> Publications (BibTeX)
+  </a>
+</div>
+<script>
+  (() => {
+    const button = document.getElementById("cv-print-button");
+    if (!button || typeof window.print !== "function") return;
+    button.hidden = false;
+    button.addEventListener("click", () => window.print());
+  })();
+</script>
+```
 
 ## Professional Summary
 
 Carlos C. Goller is a Teaching Professor in the Department of Biological Sciences at North Carolina State University. His work brings together microbiology, biotechnology, genomics, open education, and inquiry-driven teaching, with a focus on building accessible, research-rich learning experiences for students.
 
-## Current Appointment
-
-::: { .branded-table-scroll role="region" aria-label="Current appointment" tabindex="0" }
-
-| Role | Unit | Institution | Location |
-|---|---|---|---|
-| Teaching Professor | Department of Biological Sciences | North Carolina State University | Raleigh, NC |
-
-:::
-
-## Contact and Professional Profiles
-
-::: { .branded-table-scroll .table-accent-red role="region" aria-label="Contact and professional profiles" tabindex="0" }
-
-| Type | Details |
-|---|---|
-| Email | [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) |
-| LinkedIn | [linkedin.com/in/ccgoller](https://linkedin.com/in/ccgoller) |
-| GitHub | [github.com/ccgoller](https://github.com/ccgoller) |
-| Department | Department of Biological Sciences, North Carolina State University |
-
-:::
-
 ## Education and Training
 
-::: { .branded-table-scroll .table-accent-yellow role="region" aria-label="Education and training" tabindex="0" }
+::: {.cv-timeline}
+July 2012 – July 2015
+:   **Postdoctoral Teaching Scholar**, Biotechnology Program  
+    North Carolina State University, Raleigh, NC  
+    Advisor: Dr. Sue Carson
 
-| Institution | Location | Degree / Training | Focus | Dates |
-|---|---|---|---|---|
-| North Carolina State University | Raleigh, NC | Postdoctoral Teaching Scholar | Biotechnology Program (Advisor: Dr. Sue Carson) | July 2012 - July 2015 |
-| Duke University Medical Center | Durham, NC | Postdoctoral Fellowship | Bacterial Pathogenesis and Anti-infective Screening | Sept. 2008 - July 2012 |
-| Emory University | Atlanta, GA | Ph.D., Microbiology and Molecular Genetics | Bacterial Biofilm Formation and Regulation | Aug. 2002 - Sept. 2008 |
-| Worcester Polytechnic Institute | Worcester, MA | B.S., Biology and Biotechnology | Biology and Biotechnology | Aug. 1998 - May 2002 |
+September 2008 – July 2012
+:   **Postdoctoral Fellow**, Bacterial Pathogenesis and Anti-infective Screening  
+    Duke University Medical Center, Durham, NC  
+    Advisor: Patrick C. Seed
 
+August 2002 – September 2008
+:   **Ph.D., Microbiology and Molecular Genetics**  
+    Emory University, Atlanta, GA  
+    Research: Bacterial Biofilm Formation and Regulation · Advisor: Tony Romeo
+
+August 1998 – May 2002
+:   **B.S., Biology and Biotechnology**  
+    Worcester Polytechnic Institute, Worcester, MA
 :::
 
 ## Academic Appointments
 
-::: { .branded-table-scroll .table-accent-teal role="region" aria-label="Academic appointments" tabindex="0" }
+::: {.cv-timeline}
+2024 – Present
+:   **Teaching Professor**  
+    Department of Biological Sciences, North Carolina State University
 
-| Title | Institution | Dates |
-|---|---|---|
-| Teaching Professor | North Carolina State University, Department of Biological Sciences | 2024 - Present |
-| Associate Teaching Professor | North Carolina State University, Department of Biological Sciences | 2019 - 2024 |
-| Assistant Teaching Professor | North Carolina State University, Department of Biological Sciences | 2015 - 2019 |
+2019 – 2024
+:   **Associate Teaching Professor**  
+    Department of Biological Sciences, North Carolina State University
 
+2015 – 2019
+:   **Assistant Teaching Professor**  
+    Department of Biological Sciences, North Carolina State University
 :::
 
 ## Honors and Fellowships
 
-::: { .branded-table-scroll role="region" aria-label="Honors and fellowships" tabindex="0" }
-
-| Recognition | Institution | Dates |
-|---|---|---|
-| The Hartwell Foundation Postdoctoral Fellowship | Duke University Medical Center | Sept. 2008 - July 2012 |
-
+::: {.cv-timeline}
+September 2008 – July 2012
+:   **The Hartwell Foundation Postdoctoral Fellowship**  
+    Duke University Medical Center
 :::
 
-## Teaching and Curriculum Leadership
+### Teaching and Education Fellowships
 
-Goller's teaching emphasizes discovery, collaboration, and communication, encouraging students to learn science through authentic inquiry and the creation of shared knowledge.
+::: {.cv-columns}
+- PALM Fellowship
+- NSF ENCOUR Fellowship
+- NSF TAPESTRy Fellowship
+- NSF OCELOTS Fellowship
+- NSF BioGraphI Fellowship
+- Faculty Fellow, Office for Faculty Excellence (NC State University)
+- Course Quality Research Fellow (NC State DELTA)
+:::
+
+## Teaching
+
+Teaching emphasizes discovery, collaboration, and communication, encouraging students to learn science through authentic inquiry and the creation of shared knowledge. See the [Teaching](teaching.qmd) and [Courses](courses.qmd) pages for the teaching philosophy and course websites.
 
 ### Selected Courses
 
-- **MB 360 — Microbiology**, North Carolina State University
-- **LSC 170 — Microbial Superheroes**, North Carolina State University
-- **HON 312 — Outbreak**, North Carolina State University Honors Program
-- **BIT 477/577 — Metagenomics**, NC State Biotechnology Program
-- **BIT 479/579 — High-throughput Discovery**, NC State Biotechnology Program
-- **BIT 495/595 — Portable Genome Sequencing**, NC State Biotechnology Program
-- **BIT 495/595 — Metabolic Modeling**, NC State Biotechnology Program
-- **BIT 295 — Biotechnology and Sustainability**, NC State Biotechnology Program
-- **OPEN 9200 — Open Education Resources and Pedagogies**, Kwantlen Polytechnic University
+- **HON 312: Outbreak**, NC State University Honors Program
+- **LSC 101: Critical and Creative Thinking in Life Sciences**, NC State Life Sciences First Year Program
+- **LSC 170: Microbial Superheroes**, NC State Department of Biological Sciences
+- **MB 360: Inquiry at the Bench**, NC State Department of Biological Sciences
+- **BSC 495: The Hidden World's Code — Fungal Genomics**, NC State University
+- **BIT 477/577: Metagenomics**, NC State Biotechnology Program
+- **BIT 479/579: High-throughput Discovery**, NC State Biotechnology Program
+- **BIT 495/595: Portable Genome Sequencing**, NC State Biotechnology Program
+- **BIT 495/595: Metabolic Modeling**, NC State Biotechnology Program
+- **BIT 295: Biotechnology and Sustainability**, NC State Biotechnology Program
+- **OPEN 9200: Open Education Resources and Pedagogies**, Kwantlen Polytechnic University
 
-### Curriculum Development Themes
+### Curriculum Development
 
 - Inquiry-driven laboratory design in microbiology and biotechnology
 - Integration of genomics, bioinformatics, and high-throughput discovery into teaching
 - Open pedagogy and open educational resource development
 - Technology-enhanced instruction, including electronic lab notebooks and collaborative annotation
 
-## Research and Scholarship
-
-### Research Areas
+## Research Areas
 
 - Microbial pathogenesis and antimicrobial strategy development
 - Molecular epidemiology of clinically relevant microorganisms
-- Undergraduate-centered discovery projects in microbiology and genomics
+- Undergraduate-centered discovery projects in microbiology and genomics, including [The Delftia Project](https://delftia.org/)
 - Environmental and applied microbiology
-- Open education, biotechnology education, and curriculum development
+- Discipline-based education research and the scholarship of teaching and learning in biology and biotechnology
 
-### Scholarship Highlights
+## Publications
 
-- Publications span microbiology, biotechnology education, bioinformatics education, open pedagogy, and course-based undergraduate research.
-- Scholarship includes peer-reviewed journal articles, book chapters, educational resources, and collaborative teaching publications.
-- Full publication records are maintained on the [Publications](publications.qmd) page.
+The lists below are generated from the site's verified bibliography ([works.bib](works.bib)). A searchable, filterable version is available on the [Publications](publications.qmd) page.
+
+### Journal Articles and Reports
+
+::: {.cv-pubs bib="works.bib" types="article" label="articles and reports"}
+:::
+
+### Books and Book Chapters
+
+::: {.cv-pubs bib="works.bib" types="book inbook" label="books and chapters"}
+:::
+
+### Conference Proceedings
+
+::: {.cv-pubs bib="works.bib" types="inproceedings" label="proceedings papers"}
+:::
+
+### Educational Resources and Presentations
+
+::: {.cv-pubs bib="works.bib" types="misc" label="resources and presentations"}
+:::
 
 ## Mentoring
 
-Goller has mentored undergraduate researchers, graduate students, and postdoctoral education scholars across microbiology, biotechnology, education, and related interdisciplinary fields.
+Mentoring spans undergraduate researchers, graduate students, and postdoctoral education scholars across microbiology, biotechnology, education, and related interdisciplinary fields. Record counts below are generated from the site's mentoring bibliography; individual records are listed on the [Mentoring](mentoring.qmd) page.
 
-- Full mentoring records are maintained on the [Mentoring](mentoring.qmd) page.
+::: {.cv-bib-summary bib="mentoring.bib" field="howpublished"}
+:::
 
-## Selected Professional Links
+## Professional Development
 
-- [Teaching page](teaching.qmd)
-- [Research page](research.qmd)
-- [BSC 495: The Hidden World's Code](https://ccgoller.github.io/bsc-fungal-genomics-lab/)
-- [MB 360: Microbial Metabolism](https://ccgoller.github.io/mb360workbook/)
+Details and counts are maintained on the [Professional Development](professional-development.qmd) page.
+
+### Certifications and Credentials
+
+- Quality Matters (QM) Teaching Online Certificate
+- Universal Course Design Certification (UCDC)
+- Quality Matters certificates and badges ([Credly profile](https://www.credly.com/users/ccgoller))
+
+### Selected Programs and Workshops
+
+::: {.cv-columns}
+- ASM Biology Scholars Program
+- Summer Institute on Scientific Teaching
+- Science CaseNet & NCCSTS workshops
+- POGIL Workshops
+- WolfSNAPS: Online Course Design Series (NC State DELTA)
+- Exploring: Digital Assignments & Assessments (NC State DELTA)
+- Assessment Skills in Biology, Levels 1–3 (Johnson County Community College)
+- Packways Recognized High-Impact Experience (NC State University)
+- Inclusive Excellence Certificate (NC State University)
+:::

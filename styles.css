@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap');
 
 :root {
   color-scheme: light;
@@ -3926,4 +3926,338 @@ body.quarto-dark .course-card:focus-within {
 .keyboard-tips th,
 .keyboard-tips td {
   vertical-align: top;
+}
+
+/* ── CV page ─────────────────────────────────────────────── */
+body.cv-page main.content {
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --cv-date-column: 14rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+body.cv-page main.content h1,
+body.cv-page main.content h2,
+body.cv-page main.content h3 {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.cv-header .cv-kicker {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: var(--crimson-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.quarto-dark .cv-header .cv-kicker {
+  color: var(--ncsu-yellow);
+}
+
+.cv-header p:has(> .cv-kicker) {
+  margin-bottom: 0;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.cv-contact li {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-contact-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cv-contact-label::after {
+  content: ":";
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+
+.cv-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--crimson-dark);
+  border-radius: 8px;
+  color: var(--crimson-dark);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.cv-action-primary {
+  color: #ffffff;
+  background: var(--crimson-dark);
+}
+
+.cv-action:hover,
+.cv-action:focus-visible {
+  border-color: var(--ncsu-black);
+  color: var(--ncsu-black);
+  background: var(--ncsu-yellow);
+}
+
+body.quarto-dark .cv-action {
+  border-color: var(--ncsu-yellow);
+  color: var(--ncsu-yellow);
+}
+
+body.quarto-dark .cv-action-primary,
+body.quarto-dark .cv-action:hover,
+body.quarto-dark .cv-action:focus-visible {
+  color: var(--ncsu-black);
+  background: var(--ncsu-yellow);
+}
+
+body.cv-page main.content h2 {
+  position: relative;
+  margin-top: 2.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.7rem);
+  font-weight: 700;
+}
+
+body.cv-page main.content h2::after {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 4.5rem;
+  height: 4px;
+  border-radius: 999px;
+  content: "";
+  background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), var(--gold));
+}
+
+body.cv-page main.content h3 {
+  color: var(--crimson-dark);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+body.quarto-dark.cv-page main.content h3 {
+  color: var(--ncsu-yellow);
+}
+
+.cv-timeline dl {
+  display: grid;
+  grid-template-columns: var(--cv-date-column) minmax(0, 1fr);
+  gap: 0.9rem 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.cv-timeline dt {
+  grid-column: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+}
+
+.cv-timeline dd {
+  grid-column: 2;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+}
+
+.cv-timeline dd > p:last-child {
+  margin-bottom: 0;
+}
+
+.cv-columns ul {
+  columns: 2 18rem;
+  column-gap: 2.5rem;
+}
+
+.cv-columns li,
+.cv-pub-list li {
+  break-inside: avoid;
+}
+
+.cv-pub-count p {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.cv-pub-list ol {
+  padding-left: 2.6rem;
+}
+
+.cv-pub-list li {
+  margin-bottom: 0.7rem;
+  padding-left: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.cv-pub-list li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-pub-list .smallcaps {
+  font-variant: small-caps;
+}
+
+@media (max-width: 767.98px) {
+  .cv-timeline dl {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .cv-timeline dt,
+  .cv-timeline dd {
+    grid-column: 1;
+  }
+
+  .cv-timeline dd {
+    margin-bottom: 0.85rem;
+  }
+
+  .cv-action {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (forced-colors: active) {
+  body.cv-page main.content h2::after {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.75in;
+  }
+
+  body.cv-page {
+    padding-top: 0 !important;
+    color: #000000;
+    font-size: 10.5pt;
+    background: #ffffff !important;
+  }
+
+  body.cv-page #quarto-header,
+  body.cv-page #quarto-margin-sidebar,
+  body.cv-page #quarto-sidebar,
+  body.cv-page #quarto-back-to-top,
+  body.cv-page .skip-link,
+  body.cv-page .cv-actions,
+  body.cv-page .ccg-mobile-toc,
+  body.cv-page .page-navigation,
+  body.cv-page footer.footer,
+  body.cv-page .anchorjs-link,
+  body.cv-page .page-card::after {
+    display: none !important;
+  }
+
+  body.cv-page #quarto-content,
+  body.cv-page #quarto-content.page-columns {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+  }
+
+  body.cv-page main.content {
+    --cv-date-column: 12.5rem;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: none;
+    box-shadow: none;
+  }
+
+  body.cv-page .page-card {
+    margin-bottom: 1rem;
+    padding: 0 0 0.75rem;
+    border: 0;
+    border-bottom: 2px solid #990000;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  body.cv-page .page-card h1 {
+    font-size: 22pt;
+  }
+
+  body.cv-page main.content h2 {
+    margin-top: 1.4rem;
+    font-size: 14pt;
+    break-after: avoid;
+  }
+
+  body.cv-page main.content h3 {
+    margin-top: 1rem;
+    font-size: 11.5pt;
+    break-after: avoid;
+  }
+
+  body.cv-page .cv-timeline dt,
+  body.cv-page .cv-timeline dd,
+  body.cv-page main.content li {
+    break-inside: avoid;
+  }
+
+  body.cv-page main.content a {
+    color: inherit;
+  }
+
+  /* Paper is narrower than the mobile breakpoint; keep the dated two-column layout. */
+  body.cv-page .cv-timeline dl {
+    grid-template-columns: var(--cv-date-column) minmax(0, 1fr);
+    row-gap: 0.6rem;
+  }
+
+  body.cv-page .cv-timeline dd {
+    grid-column: 2;
+    margin-bottom: 0;
+  }
+
+  body.cv-page .cv-contact {
+    font-size: 10pt;
+  }
+
+  body.cv-page .cv-pub-list li {
+    margin-bottom: 0.4rem;
+  }
 }

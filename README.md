@@ -30,6 +30,14 @@ After deploy, open the URL above and confirm:
 - Home page loads
 - About page link works (`/ccg/about.html`)
 
+## CV page
+
+`cv.qmd` renders the curriculum vitae. Its publication lists and mentoring
+counts are generated at render time from `works.bib` and `mentoring.bib` by the
+`cv-bib.lua` filter, so update the `.bib` files rather than editing citations
+by hand. The page uses Roboto and has a print stylesheet; use the
+“Print or save as PDF” button (or the browser print dialog) to export a PDF.
+
 ## Accessibility checks
 
 After `quarto render`, check each page at 320px, tablet, and desktop widths.
