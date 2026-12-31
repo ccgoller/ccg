@@ -75,7 +75,8 @@ website:
         <a href="mentoring.html">Mentoring</a> ·
         <a href="cv.html">CV</a> ·
         <a href="professional-development.html">Professional Development</a> ·
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Contact</a> ·
+        <a href="accessibility.html">Accessibility &amp; keyboard tips</a>
       </nav>
       Built with <a href="https://quarto.org/" target="_blank" rel="noopener">Quarto<span class="visually-hidden"> (opens in a new tab)</span></a>
     right: >-
