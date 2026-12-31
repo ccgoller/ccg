@@ -25,6 +25,8 @@ North Carolina State University · Raleigh, North Carolina
   <li><span class="cv-contact-label">LinkedIn</span> <a href="https://linkedin.com/in/ccgoller">linkedin.com/in/ccgoller</a></li>
   <li><span class="cv-contact-label">GitHub</span> <a href="https://github.com/ccgoller">github.com/ccgoller</a></li>
   <li><span class="cv-contact-label">Website</span> <a href="https://ccgoller.github.io/ccg/">ccgoller.github.io/ccg</a></li>
+  <li><span class="cv-contact-label">ORCID</span> <a href="https://orcid.org/0000-0002-2013-0334">0000-0002-2013-0334</a></li>
+  <li><span class="cv-contact-label">Faculty profile</span> <a href="https://bio.sciences.ncsu.edu/people/ccgoller/">bio.sciences.ncsu.edu/people/ccgoller</a></li>
 </ul>
 ```
 :::
@@ -58,19 +60,19 @@ Carlos C. Goller is a Teaching Professor in the Department of Biological Science
 ## Education and Training
 
 ::: {.cv-timeline}
-July 2012 – July 2015
+August 2012 – June 2015
 :   **Postdoctoral Teaching Scholar**, Biotechnology Program  
     North Carolina State University, Raleigh, NC  
     Advisor: Dr. Sue Carson
 
-September 2008 – July 2012
-:   **Postdoctoral Fellow**, Bacterial Pathogenesis and Anti-infective Screening  
-    Duke University Medical Center, Durham, NC  
-    Advisor: Patrick C. Seed
+October 2008 – July 2012
+:   **The Hartwell Foundation Postdoctoral Fellow**, Pediatrics Infectious Diseases  
+    Duke University Department of Pediatrics, Durham, NC  
+    Research: Bacterial Pathogenesis and Anti-infective Screening · Advisor: Patrick C. Seed
 
 August 2002 – September 2008
 :   **Ph.D., Microbiology and Molecular Genetics**  
-    Emory University, Atlanta, GA  
+    Department of Microbiology and Immunology, Emory University, Atlanta, GA  
     Research: Bacterial Biofilm Formation and Regulation · Advisor: Tony Romeo
 
 August 1998 – May 2002
@@ -81,25 +83,29 @@ August 1998 – May 2002
 ## Academic Appointments
 
 ::: {.cv-timeline}
-2024 – Present
+July 2024 – Present
 :   **Teaching Professor**  
-    Department of Biological Sciences, North Carolina State University
+    Department of Biological Sciences, North Carolina State University, Raleigh, NC
 
-2019 – 2024
+July 2020 – June 2024
 :   **Associate Teaching Professor**  
-    Department of Biological Sciences, North Carolina State University
+    Department of Biological Sciences, North Carolina State University, Raleigh, NC
 
-2015 – 2019
+July 2015 – June 2020
 :   **Assistant Teaching Professor**  
-    Department of Biological Sciences, North Carolina State University
+    Department of Biological Sciences, North Carolina State University, Raleigh, NC
 :::
 
 ## Honors and Fellowships
 
 ::: {.cv-timeline}
-September 2008 – July 2012
+October 2008 – July 2012
 :   **The Hartwell Foundation Postdoctoral Fellowship**  
-    Duke University Medical Center
+    Duke University Department of Pediatrics
+
+July 2005 – June 2008
+:   **Minority Predoctoral Fellowship Program** (F31AI064131)  
+    National Institute of Allergy and Infectious Diseases
 :::
 
 ### Teaching and Education Fellowships
@@ -147,6 +153,52 @@ Teaching emphasizes discovery, collaboration, and communication, encouraging stu
 - Environmental and applied microbiology
 - Discipline-based education research and the scholarship of teaching and learning in biology and biotechnology
 
+### Research Keywords
+
+High-throughput approaches, molecular biology, microbiology, molecular biology education, metagenomics, open educational resources, open educational practices, *Delftia*.
+
+## Grants and Funding
+
+Funding as recorded in the [ORCID record](https://orcid.org/0000-0002-2013-0334), newest first.
+
+::: {.cv-timeline}
+March 2023 – February 2026
+:   **Evaluating the impact of an open-data-based lessons and course-based research experiences on student knowledge, skills, and attitudes**  
+    National Science Foundation, Directorate for STEM Education · Award [2236366](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2236366&HistoricalAwards=false)
+
+January 2023 – December 2025
+:   **Collaborative Research: Evaluating the Impact of the Promoting Active Learning and Mentoring (PALM) Network on Vision**  
+    National Science Foundation · Award [2223350](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2223350&HistoricalAwards=false)
+
+July 2022 – June 2023
+:   **SCoOP: Sustainable Composting and Outreach Program**  
+    North Carolina State University Sustainability Fund
+
+July 2021 – June 2022
+:   **MORE: Mentored, Open Research Experiences**  
+    Code for Science and Society, Inc. · Grant 2021-3033
+
+March 2020 – February 2025
+:   **Molecular Biotechnology Laboratory Education Modules (MBLEM)**  
+    National Institute of General Medical Sciences · Grant R25GM130528
+
+March 2019
+:   **2019 HITS Summer Workshop**  
+    North Carolina Biotechnology Center · [Award record](https://www.ncbiotech.org/funding/past-awards/2019-hits-summer-workshop)
+
+September 2017 – August 2020
+:   **REU Site: BioTechnology Sequencing-based Undergraduate Research Experience (BIT SURE)**  
+    National Science Foundation, Directorate for Biological Sciences · Award [1659225](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1659225&HistoricalAwards=false)
+
+August 2017 – July 2022
+:   **RCN-UBE: HITS: High-throughput Discovery Science & Inquiry-based Case Studies for Today's Students**  
+    National Science Foundation, Directorate for Biological Sciences · Award [1730317](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1730317&HistoricalAwards=false)
+
+2017
+:   **Do not fear the robot: bringing automation into the undergraduate classroom**  
+    NC STEM Initiative
+:::
+
 ## Publications
 
 The lists below are generated from the site's verified bibliography ([works.bib](works.bib)). A searchable, filterable version is available on the [Publications](publications.qmd) page.
@@ -176,6 +228,53 @@ The lists below are generated from the site's verified bibliography ([works.bib]
 Mentoring spans undergraduate researchers, graduate students, and postdoctoral education scholars across microbiology, biotechnology, education, and related interdisciplinary fields. Record counts below are generated from the site's mentoring bibliography; individual records are listed on the [Mentoring](mentoring.qmd) page.
 
 ::: {.cv-bib-summary bib="mentoring.bib" field="howpublished"}
+:::
+
+## Professional Service
+
+### Editorial and Leadership Roles
+
+::: {.cv-timeline}
+July 2021 – Present
+:   **Member of Planning Committee**  
+    National Institute on Scientific Teaching, Faculty Learning Community
+
+March 2021 – Present
+:   **Course Editor**  
+    *CourseSource*
+
+January 2021 – Present
+:   **Board of Directors**  
+    BioQUEST
+
+January 2020 – Present
+:   **Curriculum Editor**, *Journal of Microbiology and Biology Education*  
+    American Society for Microbiology
+:::
+
+### Peer Review
+
+20 reviews recorded in the [ORCID record](https://orcid.org/0000-0002-2013-0334) for 8 journals:
+
+::: {.cv-columns}
+- *PLOS ONE* (6)
+- *ACS Omega* (3)
+- *Computers in Biology and Medicine* (3)
+- *Review of Scientific Instruments* (3)
+- *JoVE* (2)
+- *ACS Synthetic Biology* (1)
+- *Journal of Chemical Education* (1)
+- *Science of the Total Environment* (1)
+:::
+
+### Professional Memberships
+
+::: {.cv-timeline}
+March 2014 – Present
+:   **BioQUEST**
+
+August 2002 – Present
+:   **American Society for Microbiology**
 :::
 
 ## Professional Development
