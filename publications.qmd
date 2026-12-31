@@ -363,7 +363,7 @@ const loadPublications = async () => {
 		const renderRows = (rowsToRender) => {
 			tbody.innerHTML = rowsToRender.map((row) => {
 				const escapedTitle = escapeHtml(row.title);
-				return `<tr role="row"><td role="cell" data-label="Year">${escapeHtml(row.year)}</td><th role="rowheader" scope="row" data-label="Title">${escapedTitle}</th><td role="cell" data-label="Authors">${escapeHtml(row.authors)}</td><td role="cell" data-label="Venue">${escapeHtml(row.venue)}</td><td role="cell" data-label="Type">${escapeHtml(row.type)}</td><td role="cell" data-label="Link">${row.link ? `<a class="pub-view-link" href="${escapeHtml(row.link)}" target="_blank" rel="noopener noreferrer" aria-label="View publication: ${escapedTitle} (opens in a new tab)"><span>View</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>` : ""}</td></tr>`;
+				return `<tr role="row"><td role="cell" data-label="Year">${escapeHtml(row.year)}</td><th role="rowheader" scope="row" data-label="Title">${escapedTitle}</th><td role="cell" data-label="Authors">${escapeHtml(row.authors)}</td><td role="cell" data-label="Venue">${escapeHtml(row.venue)}</td><td role="cell" data-label="Type">${escapeHtml(row.type)}</td><td role="cell" data-label="Link">${row.link ? `<a class="pub-view-link" href="${escapeHtml(row.link)}" target="_blank" rel="noopener noreferrer" aria-label="View publication: ${escapedTitle} (opens in a new tab)"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>View</span><i class="bi bi-box-arrow-up-right pub-view-ext" aria-hidden="true"></i></a>` : ""}</td></tr>`;
 			}).join("");
 		};
 		renderRows(rows);
