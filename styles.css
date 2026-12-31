@@ -1531,6 +1531,65 @@ body.quarto-dark .branded-table-scroll {
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
+  padding: 0.4rem 0.8rem;
+  min-height: 44px;
+  border: 2px solid var(--crimson-dark);
+  border-radius: 999px;
+  color: var(--crimson-dark);
+  background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+#pub-table td[data-label="Link"] .pub-view-link:hover,
+#pub-table td[data-label="Link"] .pub-view-link:focus-visible {
+  background: var(--crimson-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+#pub-table td[data-label="Link"] .pub-view-link:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;
+}
+
+#pub-table td[data-label="Link"] .pub-view-link .pub-view-ext {
+  transition: transform 0.15s ease;
+}
+
+#pub-table td[data-label="Link"] .pub-view-link:hover .pub-view-ext {
+  transform: translate(2px, -2px);
+}
+
+body.quarto-dark #pub-table td[data-label="Link"] .pub-view-link {
+  border-color: #ff9a9a;
+  color: #ffb3b3;
+}
+
+body.quarto-dark #pub-table td[data-label="Link"] .pub-view-link:hover,
+body.quarto-dark #pub-table td[data-label="Link"] .pub-view-link:focus-visible {
+  background: #ffb3b3;
+  color: #1a1a1a;
+}
+
+body.quarto-dark #pub-table td[data-label="Link"] .pub-view-link:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 5px #1a1a1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pub-table td[data-label="Link"] .pub-view-link,
+  #pub-table td[data-label="Link"] .pub-view-link .pub-view-ext {
+    transition: none;
+  }
+
+  #pub-table td[data-label="Link"] .pub-view-link:hover,
+  #pub-table td[data-label="Link"] .pub-view-link:focus-visible,
+  #pub-table td[data-label="Link"] .pub-view-link:hover .pub-view-ext {
+    transform: none;
+  }
 }
 
 .sidebar {
