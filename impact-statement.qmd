@@ -1,0 +1,118 @@
+---
+title: "Impact Statement"
+subtitle: "Biological Sciences impact statement, July 2025 – December 2026"
+description: "Impact statement of Carlos C. Goller, Ph.D., for July 2025 – December 2026: funding, scholarship, open educational resources, high-impact courses, mentoring, and professional development in Biological Sciences at NC State."
+page-layout: article
+toc: true
+toc-title: "On this page"
+body-classes: impact-page
+---
+
+::: {.page-card .cv-header}
+[Impact Statement · July 2025 – December 2026]{.cv-kicker}
+
+# Carlos C. Goller, Ph.D. {.unnumbered .unlisted}
+
+Teaching Professor, Biological Sciences · 2025 Alumni Distinguished Undergraduate Professor  
+North Carolina State University
+:::
+
+In my first 18 months in Biological Sciences (**July 2025 – December 2026**), I expanded undergraduate research, open educational resources (OERs), and faculty development—producing 11 peer-reviewed publications, two 2027 book contracts with ASM Press / Wiley, two active NSF awards, consecutive DELTA Faculty Fellowships, co-direction of the BioSci Honors Program, and five Packways High-Impact Experience (HIE) courses and programs.
+
+```{=html}
+<dl class="impact-stats" aria-label="Impact at a glance">
+  <div class="impact-stat">
+    <dt>Publications <span>Jul 2025 – Dec 2026</span></dt>
+    <dd class="impact-stat-value">11</dd>
+    <dd>10 in 2026 (5 lead/senior); 2 books contracted for 2027</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Career citations</dt>
+    <dd class="impact-stat-value">2,008</dd>
+    <dd>440 in 2025–26 (21.9% of total); h-index 16</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Published funding <span>$3.11M to NC State</span></dt>
+    <dd class="impact-stat-value">$4.18M</dd>
+    <dd>$901K active NSF ($89.5K NC State) + 2 DELTA awards</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Mentees / PD programs</dt>
+    <dd class="impact-stat-value">73 / 54</dd>
+    <dd>45 undergraduates, 22 graduate students, 6 postdocs; 36 QM workshops</dd>
+  </div>
+</dl>
+<p class="cv-actions impact-actions">
+  <a class="cv-action" href="cv.html"><i class="bi bi-file-earmark-person" aria-hidden="true"></i> View full CV</a>
+  <a class="cv-action" href="publications.html"><i class="bi bi-journal-text" aria-hidden="true"></i> Publications</a>
+</p>
+```
+
+## Active Funding and External Grant History
+
+::: {.branded-table-scroll role="region" aria-label="Active funding and external grant history" tabindex="0"}
+
+| Grant / Award | Agency and Role | Period | Grant Total | To NC State |
+| --- | --- | --- | ---: | ---: |
+| **Open-Data-Based Lessons & CUREs (Mitosis)** (2236366) | NSF IUSE Co-PI (Lead: Allen Institute) | 2023–27 | $599,472 | $53,782 |
+| **PALM Network on Vision & Change** (DUE 2223350 / 2223276) | NSF DUE Co-PI (Lead: Chapman University) | 2023–26 | $301,429 | $35,762 |
+| **DELTA Faculty Fellows** (2025–26 and 2026–27 Canvas) | NC State DELTA (College of Sciences) | 2025–27 | $2,000\* | $2,000\* |
+| **Project Leadership RCN-UBE** (with L. Lorenz, Princeton) | NSF RCN-UBE (terminated May 2025) | 2024–25 | $74,948 | $0 |
+| **Prior NC State External** (MBLEM, HITS, BIT SURE, MORE, NC STEM, NCBC) | NIH R25 Co-PI; NSF PI/Co-PI; CSS; NCBC | 2017–25 | $2,992,383 | $2,992,383 |
+| **NC State Internal Grants** (3 Sustainability Fund awards [SCoOP/(e)SCoOP], GGA Seed Grant [2024–25], Alt-Textbook, DELTA Express) | Sustainability Office, GGA, Libraries, and DELTA | 2021–25 | $25,574\* | $25,574\* |
+| **Prior Fellowships** (Hartwell Postdoc, Duke; NIH F31, Emory) | Hartwell Foundation; NIH NIAID | 2005–12 | $183,740 | $0 |
+| **Total Published Funding** | | | **$4,179,546** | **$3,109,501** |
+
+:::
+
+\*Published amounts only ($2,000 for 2026–27 Canvas Ambassadors; $21,074 for 2022–23 SCoOP + $4,500 Alt-Textbook/Express); excludes unpublished amounts for the 2025–26 DELTA Fellowship, two follow-up Sustainability Fund awards (2023–25), the 2024–25 GGA Seed Grant (with O. Qaqish and M. Sharara), and earlier internal grants.
+
+**Active pipeline:** Two pending/submitting grants—**USDA NIFA** (pending) and **NSF IUSE** (submitting with A. Duffy and A. Cooper).
+
+## Scholarship, Editorial Service, and National Engagement
+
+- **Lead publications and 2027 books:** Senior author in *Applied and Environmental Microbiology* (*Delftia* chassis review, Apr 2026; **1,006 downloads**), sole author in *Frontiers in Education* (student-authored public health OER case studies, May 2026), and first author in *JMBE* (ethical reasoning in undergraduate CUREs, Aug 2026), plus **two 2027 book contracts with ASM Press / Wiley**.
+- **Additional scholarship and editorial work:** Co-authored publications in *CBE—Life Sciences Education*, *Methods in Ecology and Evolution*, *Frontiers in Sociology*, *JCST*, *Transformative Dialogues*, and *JMBE*; co-edited NC State Pressbooks *Future of Health: Biotechnology and AI Ethics* and *Approaches to Open Pedagogy* (2025); *CourseSource* Vol. 12 Editor (Nov 2025).
+- **Publication pipeline:** **1 in press** (*OJED*), **1 in revision** (*JMBE*), **2 in review** (*Access Microbiology* and a student-driven *microPublication*), and **9 in preparation**.
+- **Conferences, protocols, and service:** Chaired **ASMCUE 2025**, contributed to **10 sessions/posters at ASMCUE 2026**, and presented *Project Leadership* at **SABER 2025**; maintain open lab methods on Protocols.io (**8,000+ views** across 7 protocols, updated Oct 2026); *JMBE* Senior Curriculum Editor, BioQUEST Board member, and Global One Health Academy faculty. Featured in the BioSci Research Symposium (Dec 2026), OEA Spotlight (May 2026), and NC State Libraries 10-Year Alt-Textbook feature (Mar 2025).
+
+## Biological Sciences OERs, Packways HIEs, and Delftia.org Research
+
+::: {.branded-table-scroll role="region" aria-label="Programs, courses, and research hubs" tabindex="0"}
+
+| Program / Hub | Title and Link | Scope, Packways HIE Status, and Student Research Integration |
+| --- | --- | --- |
+| **BioSci Honors** | Departmental Honors Program<br>[go.ncsu.edu/bioscihonors](https://go.ncsu.edu/bioscihonors) | Co-directed with Dr. Alli Duffy (2026–); updated the BioSci Honors web page, course sites, and online components with Cassidy Hawkins and the team; earned **Packways Recognized HIE** status (Feb 2026). |
+| **MB 360** | Scientific Inquiry: At the Bench<br>[go.ncsu.edu/mb360](https://go.ncsu.edu/mb360) | **Packways Recognized HIE** (Feb 2026); wet-lab and genomics CURE characterizing *Delftia* using GitHub OER workflows and **Protocols.io** methods (8,000+ views). |
+| **LSC 170** | Microbial Superheroes<br>[go.ncsu.edu/lsc170](https://go.ncsu.edu/lsc170) | **Packways Recognized HIE** (Feb 2026); Life Sciences First Year seminar introducing incoming majors to microbiology, public health, and primary literature. |
+| **MycoEd** | BSC 495: Fungal Genomics<br>[go.ncsu.edu/mycoed](https://go.ncsu.edu/mycoed) | Redesigned as a **Packways HIE**; upper-division fungal genomics OER exploring fungal diversity and tolerance; presented nationally at **ASMCUE 2026**. |
+| **HON 312** | Outbreaks! by NC State<br>[go.ncsu.edu/outbreak](https://go.ncsu.edu/outbreak) | **Packways Recognized HIE** (Mar 2026); LearnGala and student-produced cases (17+ cases, including 2026 New World Screwworm, *Cyclospora*, *Candida auris*, and NC Measles), some selected for multilingual translation and featured on [marimo.io/classroom](https://marimo.io/classroom); May 2026 *Frontiers in Education* publication. |
+| **Delftia.org** | The Delftia Project<br>[delftia.org](https://delftia.org) | 13-year undergraduate research and citizen-science hub with a **61-genome interactive Atlas** and 5 lab publications, linking LSC 170, MB 360, KBase, Hypothes.is, and WikiEDU. |
+
+:::
+
+## Mentoring, Awards, and Professional Development
+
+### Mentoring and Awards (73 Scholars, 2013–2026)
+
+- **45 undergraduates:** Active BioSci researchers (Ethan Rodriguez Chiappetta, Honors 2025–26; Danica Blackmon, 2026–) and student co-authors in *AEM* (2026), *JMBE* (2025), and *PeerJ* (2020).
+- **22 graduate students:** Recent MB 360 collaborators include Camila Loyola Padilla (MMB, Spring 2026) and CS graduate students Soham Gundewar and Shruti Vivek Kulkarni (GitHub OER, 2025–26).
+- **6 postdoctoral scholars:** Mentored scholars whose subsequent roles include faculty and research positions at NC State BioSci, Penn State, Ohio State, Wake Tech, and UNC-Chapel Hill.
+- **University awards:** **2025 Alumni Distinguished Undergraduate Professor Award**, **2023 Outstanding Teacher Award**, **2022 Michael Dickey Outstanding Research Mentor Award**, **2021 inaugural SGA Faculty Open Resource Award**, and **2020–21 Libraries Faculty Award**.
+
+### Professional Development (54 Named Programs)
+
+- **36 Quality Matters (QM) workshops:** Online Course Design, Peer Reviewer, UDL 3.0, Accessibility, and Generative AI; **25 Credly badges**, QM Teaching Online Certificate, and UCDC.
+- **11 pedagogy programs:** DELTA WolfSNAPS and Digital Assessments, Packways Recognized HIE, Inclusive Excellence Certificate, ASM Biology Scholars, Summer Institute, and POGIL.
+- **7 education fellowships:** PALM, NSF ENCOUR, TAPESTRy, OCELOTS, BioGraphI, NC State OFE Faculty Fellow, and DELTA Course Quality Research Fellow.
+- **Technical training:** **1,238 LinkedIn Learning certifications** across bioinformatics, AI tools, and instructional design.
+
+## Priorities for Biological Sciences (2027–2029)
+
+::: {.impact-priorities}
+
+- **Books and grant proposals:** Completing two contracted 2027 ASM Press / Wiley books while advancing pending/submitting proposals—**USDA NIFA** and **NSF IUSE** (with A. Duffy and A. Cooper)—alongside future NSF/NIH submissions built on **MycoEd**, **Delftia.org**, **Outbreaks!**, and *Project Leadership*.
+- **Four-year research pathway:** Linking introductory through upper-division courses (**LSC 170 → MB 360 → BSC 495 → HON 312 / Delftia.org**) to support retention, student co-authorship, and Global One Health Academy collaborations.
+- **Faculty support and service:** Using DELTA Faculty Fellowship roles (2025–27 Canvas Ambassadors), QM peer-review training, and editorial service (ASMCUE, *JMBE*, BioQUEST, PULSE) to help BioSci colleagues with the Canvas transition and AI-integrated labs.
+
+:::
