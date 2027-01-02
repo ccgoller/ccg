@@ -35,6 +35,7 @@ quarto render    # full build into _site/
 ## Updating content
 
 - **Publications and mentoring:** edit `works.bib` and `mentoring.bib`. The CV (`cv.qmd`) generates its publication lists and mentoring counts from these files via `cv-bib.lua`, so avoid editing citations by hand.
+- **Impact statement:** edit `impact-statement.qmd`; the highlight panel and headline numbers at the top of `cv.qmd` are a hand-maintained summary, so update both together.
 - **CV export:** use the “Print or save as PDF” button or the browser print dialog; the page has a dedicated print stylesheet.
 
 ## Accessibility

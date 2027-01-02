@@ -31,6 +31,44 @@ North Carolina State University · Raleigh, North Carolina
 ```
 :::
 
+::: {.cv-impact}
+[New · July 2025 – December 2026]{.cv-impact-kicker}
+
+## Impact Statement
+
+In my first 18 months in Biological Sciences, I expanded undergraduate research, open educational resources, and faculty development—producing 11 peer-reviewed publications, two 2027 book contracts with ASM Press / Wiley, two active NSF awards, and five Packways High-Impact Experience courses and programs.
+
+```{=html}
+<dl class="impact-stats" aria-label="Impact at a glance">
+  <div class="impact-stat">
+    <dt>Publications <span>Jul 2025 – Dec 2026</span></dt>
+    <dd class="impact-stat-value">11</dd>
+    <dd>10 in 2026 (5 lead/senior); 2 books contracted for 2027</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Career citations</dt>
+    <dd class="impact-stat-value">2,008</dd>
+    <dd>440 in 2025–26; h-index 16</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Published funding <span>$3.11M to NC State</span></dt>
+    <dd class="impact-stat-value">$4.18M</dd>
+    <dd>$901K active NSF + 2 DELTA awards</dd>
+  </div>
+  <div class="impact-stat">
+    <dt>Mentees / PD programs</dt>
+    <dd class="impact-stat-value">73 / 54</dd>
+    <dd>45 undergraduates, 22 graduate students, 6 postdocs</dd>
+  </div>
+</dl>
+<p class="cv-impact-cta">
+  <a class="cv-action cv-action-primary" href="impact-statement.html">
+    <i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Read the full Impact Statement
+  </a>
+</p>
+```
+:::
+
 ```{=html}
 <div class="cv-actions" role="group" aria-label="CV downloads and print options">
   <button type="button" class="cv-action cv-action-primary" id="cv-print-button" hidden>
